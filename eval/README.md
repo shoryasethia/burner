@@ -5,6 +5,8 @@
 
 Install with `npm install -g burner-cc`. [View burner-cc on npm](https://www.npmjs.com/package/burner-cc).
 
+Use the `/burner-tag` skill to correct session categories. Burner learns from your corrections on your machine, so future suggestions better match your preferences.
+
 This evaluation adds 64 newly authored labeled one-turn requests, 12 ambiguous requests, and 48 derived conversations. Each conversation reuses a labeled first turn and adds a competing side request and an acknowledgment. The conversation results measure retention of the original goal under distractions. Do not pool them with the one-turn scores. The runner checks normalized prompts against the earlier benchmark and supervised training file for exact overlap. The fixtures and peer predictions were frozen before classifier development. Results have been used during development and serve as regression measurements.
 
 ## Reproduce
@@ -45,6 +47,6 @@ To recollect peer predictions, follow the pinned checkout and dependency setup i
 | Shared multi-turn, peer first turn | 12/18 | 13/18 | 13/18 | 6/18 |
 | Correct abstentions | 12/12 | 0/12 | 0/12 | 0/12 |
 
-Burner achieved macro F1 of 0.804 on native shared intents, compared with 0.621 for both CodeBurn and Ledger. Across all eight starter categories Burner scored 55/64. The new evaluation is synthetic, small per category and authored with knowledge of the task. Use its results as diagnostics. A real-session study with independently labeled sessions would be needed for a general accuracy claim.
+These scores measure a small set of synthetic cases. General accuracy would require independently labeled real sessions.
 
 The revised classifier uses 324 examples and scored 249/324 in four-fold validation. On 13 locally tagged historical sessions, it matched 2 labels with starter inference and 2 with leave-one-out personalization. The earlier model matched 5 with personalization. That local sample is small and the regression still needs investigation.

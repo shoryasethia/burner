@@ -17,14 +17,23 @@ const peerRepos = {
   dashboard: 'https://github.com/msurendra/claude-code-dashboard',
 };
 const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-function bars(title, models, metric = 'accuracy') {
-  return '<article class="card"><h3>' + escape(title) + '</h3>' + models.map(row => {
-    const value = row[metric];
-    return '<div class="bar-row"><span>' + escape(label(row.name)) + '</span><strong>' +
-      (metric === 'accuracy' ? row.correct + '/' + row.n : value.toFixed(3)) +
-      '</strong><div class="track" aria-hidden="true"><i class="' + (row.name === 'Burner' ? 'green' : '') +
-      '" style="width:' + pct(value) + '"></i></div></div>';
-  }).join('') + '</article>';
+function accuracyPlot() {
+  return '<article class="card"><h3>Shared intent accuracy</h3>' +
+    '<p class="legend"><span class="native">Native inputs</span><span class="prompt">Prompt only</span></p>' +
+    native.models.map(row => {
+      const prompt = promptOnly.models.find(peer => peer.name === row.name);
+      return '<div class="plot-row"><div><span>' + escape(label(row.name)) +
+        '</span><small aria-label="Native inputs and prompt only">' +
+        row.correct + '/' + row.n + ' · ' + prompt.correct + '/' + prompt.n +
+        '</small></div><div class="axis" aria-hidden="true"><i class="native" style="left:' +
+        pct(row.accuracy) + '"></i><i class="prompt" style="left:' + pct(prompt.accuracy) + '"></i></div></div>';
+    }).join('') + '<div class="axis-labels" aria-hidden="true"><small>0%</small><small>50%</small><small>100%</small></div></article>';
+}
+function f1Rings() {
+  return '<article class="card"><h3>Shared intents · macro F1 (native inputs)</h3><div class="rings">' +
+    native.models.map(row => '<div><div class="ring" style="--score:' + pct(row.macroF1) +
+      '"><strong>' + row.macroF1.toFixed(3) + '</strong></div><small>' + escape(label(row.name)) + '</small></div>'
+    ).join('') + '</div></article>';
 }
 function table(group) {
   return '<article class="card"><h3>' + escape(group.title) +
@@ -39,9 +48,9 @@ const outcomes = intents.map(intent => {
   const correct = rows.filter(row => row.burner === intent).length;
   const untagged = rows.filter(row => row.burner === 'untagged').length;
   const wrong = rows.length - correct - untagged;
-  return '<div class="outcome"><span>' + escape(intent) + '</span><div class="stack" aria-hidden="true">' +
+  return '<div class="outcome"><span>' + escape(intent) + '</span><div class="tiles" aria-hidden="true">' +
     [[correct, 'green'], [wrong, 'red'], [untagged, 'gray']].map(([n, cl]) =>
-      '<i class="' + cl + '" style="width:' + pct(n / rows.length) + '"></i>').join('') +
+      ('<i class="' + cl + '"></i>').repeat(n)).join('') +
     '</div><small>' + correct + ' right · ' + wrong + ' wrong · ' + untagged + ' untagged</small></div>';
 }).join('');
 const stats = readFileSync(new URL('npm-stats.js', import.meta.url), 'utf8');
@@ -53,7 +62,7 @@ const html = `<!doctype html>
 ${themeCss()}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page-bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at top left,#f8dfae,transparent 42rem),radial-gradient(ellipse at top right,#d4e7db,transparent 38rem),var(--page-bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}
 main{max-width:1120px;margin:auto;padding:0 28px 36px}
 a{color:inherit;text-underline-offset:3px} a:focus-visible{outline:2px solid #28573f;outline-offset:3px}
 nav,footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px 0;border-bottom:1px dashed var(--rule)}
@@ -67,14 +76,31 @@ p{margin:8px 0 16px;max-width:76ch}
 .muted,small{color:#62594b}.lead{font-size:18px;max-width:66ch}
 .stats,.grid,.capabilities{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
-.card,.stat{padding:18px;background:var(--bg);border:1px solid var(--rule);min-width:0}
+.card,.stat{padding:18px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-width:0}
+.stat:nth-child(1){background:#dce9dc;border-top:3px solid #28573f}
+.stat:nth-child(2){background:#f8e5c6;border-top:3px solid var(--chart-bar)}
+.stat:nth-child(3){background:#dfe8f7;border-top:3px solid var(--chart-bar-alt)}
 .stat strong{display:block;font-size:24px;color:#28573f;overflow-wrap:anywhere}
 .badge{font:13px ui-monospace,monospace}.support{padding:6px 12px;background:#e8d7a6;border:1px solid #9f8657;border-radius:5px}
 section{margin:24px 0 36px;scroll-margin-top:16px}
-.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;margin-bottom:10px}
-.track,.stack{height:9px;display:flex;background:#ded6c9;overflow:hidden;border-radius:2px}
-.track{grid-column:1/-1}.track i,.stack i{display:block;background:#817461}
-i.green{background:#28573f}i.red{background:#a33b2c}i.gray{background:#a99c89}
+.legend,.tiles{display:flex;gap:5px;flex-wrap:wrap}
+.legend{gap:8px 16px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--series)}
+.native{--series:var(--chart-bar)}.prompt{--series:var(--chart-bar-alt)}
+.plot-row{margin-bottom:10px}
+.plot-row>div:first-child,.axis-labels{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.plot-row small{white-space:nowrap}
+.axis{position:relative;height:25px;margin:0 6px;background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 50%);border-right:1px solid var(--rule)}
+.axis i{position:absolute;top:3px;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:var(--series)}
+.axis i.prompt{top:14px}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center}
+.ring{--ring-color:var(--chart-bar);display:grid;place-items:center;width:76px;aspect-ratio:1;margin:0 auto 5px;border-radius:50%;background:conic-gradient(var(--ring-color) var(--score),#ded6c9 0)}
+.rings>div:first-child .ring{--ring-color:#28573f}
+.rings>div:nth-child(3) .ring{--ring-color:var(--chart-bar-alt)}
+.rings>div:nth-child(4) .ring{--ring-color:var(--cat-analysis)}
+.ring strong{display:grid;place-items:center;width:58px;aspect-ratio:1;border-radius:50%;background:var(--bg)}
+.tiles i{width:13px;height:13px;border-radius:3px}
+i.green{background:#28573f}i.red{background:var(--cat-review)}i.gray{background:#a99c89}
 .outcome{display:grid;grid-template-columns:7em 1fr;gap:2px 12px;align-items:center;margin:5px 0}
 .outcome span{text-transform:capitalize}.outcome small{grid-column:2}
 table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}
@@ -92,11 +118,11 @@ footer{border-top:1px dashed var(--rule);border-bottom:0;font-size:13px}
 <div class="stat"><small>Latest published npm version</small><strong><a id="npm-version" href="${npm}">View on npm</a></strong><small>burner-cc</small></div>
 <div class="stat"><small>Burner CC npm downloads</small><strong id="npm-downloads">Loading…</strong><small id="npm-period">Since the first release</small></div>
 </div>
-<p><code>npm install -g burner-cc</code> · <a href="${npm}">View burner-cc on npm</a></p></header>
+<p><code>npm install -g burner-cc</code> · <a href="${npm}">View burner-cc on npm</a></p>
+<p>Use the <code>/burner-tag</code> skill to correct session categories. Burner learns from your corrections on your machine, so future suggestions better match your preferences.</p></header>
 <section id="results"><h2>Benchmark results</h2>
-<p>Burner got ${native.models[0].correct}/${native.models[0].n} shared requests right with native inputs and ${promptOnly.models[0].correct}/${promptOnly.models[0].n} with prompts alone. On multi-turn cases, Burner scored ${first.models[0].correct}/${first.models[0].n} against a best peer first-turn result of ${Math.max(...first.models.slice(1).map(row => row.correct))}/${first.models[0].n}.</p>
-<div class="grid">${bars('Shared intents · native inputs', native.models)}${bars('Shared intents · prompt only', promptOnly.models)}
-${bars('Shared intents · macro F1', native.models, 'macroF1')}<article class="card"><h3>Burner outcomes by intent</h3><p class="muted">Correct · incorrect · untagged</p>${outcomes}</article></div>
+<div class="grid">${accuracyPlot()}${f1Rings()}</div>
+<article class="card"><h3>Burner outcomes by intent</h3><p class="muted">Each square represents one request.</p>${outcomes}</article>
 <details class="card"><summary>Additional results and exact counts</summary><div class="grid">${[native, promptOnly, planning, multi, first, starter, abstention].map(table).join('')}</div></details>
 </section>
 <section id="method"><h2>What we measure</h2>
@@ -106,7 +132,7 @@ ${bars('Shared intents · macro F1', native.models, 'macroF1')}<article class="c
 <p>The fixtures were visible during model development. These scores measure the published cases. See the evaluation report for limitations, local-label results, and the adapters used. <a href="${repo}/tree/main/eval">Evaluation code and data</a></p>
 </section>
 <section><h2>How the classifiers differ</h2>
-<div class="capabilities"><article class="card"><h3>Burner</h3><p>Classifies whole Claude Code and Codex sessions offline using a trained intent model, tool activity, and category definitions. Users can define categories and teach Burner through saved corrections.</p></article>
+<div class="capabilities"><article class="card"><h3>Burner</h3><p>Classifies whole Claude Code and Codex sessions offline using a trained intent model, tool activity, and category definitions.</p></article>
 <article class="card"><h3>CodeBurn and Ledger</h3><p>The pinned classifiers label individual turns using prompt text and tool patterns. Our multi-turn comparison adapts those outputs to a session label.</p><a href="${peerRepos.codeburn}/tree/${results.versions.codeburn}">CodeBurn source</a> · <a href="${peerRepos.ledger}/tree/${results.versions.ledger}">Ledger source</a></article>
 <article class="card"><h3>Claude Code Dashboard</h3><p>The tested intent classifier applies rules to individual prompt text. Its taxonomy maps onto the three shared intents used in the comparison.</p><a href="${peerRepos.dashboard}/tree/${results.versions.dashboard}">Dashboard source</a></article>
 <article class="card"><h3>Custom categories in Burner</h3><p>${results.custom.newLabels.filter(r => r.actual === r.expected).length}/${results.custom.newLabels.length} requests matched newly defined categories. A correction changed a near-repeat from ${escape(results.custom.correction.before)} to ${escape(results.custom.correction.after)}. Redefining the target category returned the near-repeat to ${escape(results.custom.correction.afterRedefinition)}.</p></article></div>
