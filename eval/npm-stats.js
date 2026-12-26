@@ -7,7 +7,7 @@
   const oneDay = 86400000;
   const dateString = time => new Date(time).toISOString().slice(0, 10);
   async function request(url) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('npm returned ' + response.status);
     return response.json();
   }

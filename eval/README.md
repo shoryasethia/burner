@@ -1,5 +1,10 @@
 # Burner intent evaluation
 
+[![Latest published npm version](https://img.shields.io/npm/v/burner-cc.svg)](https://www.npmjs.com/package/burner-cc)
+[![Total npm downloads](https://img.shields.io/npm/dt/burner-cc.svg)](https://www.npmjs.com/package/burner-cc)
+
+Install with `npm install -g burner-cc`. [View burner-cc on npm](https://www.npmjs.com/package/burner-cc).
+
 This evaluation adds 64 newly authored labeled one-turn requests, 12 ambiguous requests, and 48 derived conversations. Each conversation reuses a labeled first turn and adds a competing side request and an acknowledgment. The conversation results measure retention of the original goal under distractions. Do not pool them with the one-turn scores. The runner checks normalized prompts against the earlier benchmark and supervised training file for exact overlap. The fixtures and peer predictions were frozen before classifier development. Results have been used during development and serve as regression measurements.
 
 ## Reproduce

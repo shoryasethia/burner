@@ -74,9 +74,10 @@ footer{border-top:1px dashed var(--rule);border-bottom:0;font-size:13px}
 <header><h1>Session intent, evaluated.</h1><p class="lead">A reproducible comparison of how Burner, CodeBurn, Ledger, and Claude Code Dashboard categorize work in AI coding sessions.</p>
 <div class="stats">
 <div class="stat"><small>Shared intents with tools</small><strong>18/24</strong><small>Burner correct on the shared slice</small></div>
-<div class="stat"><small>Latest npm release</small><strong><a id="npm-version" href="https://www.npmjs.com/package/burner-cc">View on npm</a></strong><small>burner-cc</small></div>
-<div class="stat"><small>Total npm downloads</small><strong id="npm-downloads">Loading…</strong><small id="npm-period">Since the first release</small></div>
-</div></header>
+<div class="stat"><small>Latest published npm version</small><strong><a id="npm-version" href="https://www.npmjs.com/package/burner-cc">View on npm</a></strong><small>burner-cc</small></div>
+<div class="stat"><small>Burner CC npm downloads</small><strong id="npm-downloads">Loading…</strong><small id="npm-period">Since the first release</small></div>
+</div>
+<p><code>npm install -g burner-cc</code> · <a href="https://www.npmjs.com/package/burner-cc">View burner-cc on npm</a></p></header>
 <section id="results"><h2>Benchmark results</h2>
 <p>Burner got 18/24 shared requests right with native inputs and 13/24 with prompts alone. On multi-turn cases, Burner scored 12/18 against a best peer first-turn result of 13/18.</p>
 <div class="grid"><article class="card"><h3>Shared intents · native inputs</h3><div class="bar-row"><span>Burner</span><strong>18/24</strong><div class="track" aria-hidden="true"><i class="green" style="width:75.0%"></i></div></div><div class="bar-row"><span>CodeBurn</span><strong>17/24</strong><div class="track" aria-hidden="true"><i class="" style="width:70.8%"></i></div></div><div class="bar-row"><span>Ledger</span><strong>17/24</strong><div class="track" aria-hidden="true"><i class="" style="width:70.8%"></i></div></div><div class="bar-row"><span>Claude Code Dashboard</span><strong>9/24</strong><div class="track" aria-hidden="true"><i class="" style="width:37.5%"></i></div></div></article><article class="card"><h3>Shared intents · prompt only</h3><div class="bar-row"><span>Burner</span><strong>13/24</strong><div class="track" aria-hidden="true"><i class="green" style="width:54.2%"></i></div></div><div class="bar-row"><span>CodeBurn</span><strong>5/24</strong><div class="track" aria-hidden="true"><i class="" style="width:20.8%"></i></div></div><div class="bar-row"><span>Ledger</span><strong>5/24</strong><div class="track" aria-hidden="true"><i class="" style="width:20.8%"></i></div></div><div class="bar-row"><span>Claude Code Dashboard</span><strong>9/24</strong><div class="track" aria-hidden="true"><i class="" style="width:37.5%"></i></div></div></article>
@@ -105,7 +106,7 @@ footer{border-top:1px dashed var(--rule);border-bottom:0;font-size:13px}
   const oneDay = 86400000;
   const dateString = time => new Date(time).toISOString().slice(0, 10);
   async function request(url) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('npm returned ' + response.status);
     return response.json();
   }

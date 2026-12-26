@@ -89,9 +89,10 @@ footer{border-top:1px dashed var(--rule);border-bottom:0;font-size:13px}
 <header><h1>Session intent, evaluated.</h1><p class="lead">A reproducible comparison of how Burner, CodeBurn, Ledger, and Claude Code Dashboard categorize work in AI coding sessions.</p>
 <div class="stats">
 <div class="stat"><small>Shared intents with tools</small><strong>${native.models[0].correct}/${native.models[0].n}</strong><small>Burner correct on the shared slice</small></div>
-<div class="stat"><small>Latest npm release</small><strong><a id="npm-version" href="${npm}">View on npm</a></strong><small>burner-cc</small></div>
-<div class="stat"><small>Total npm downloads</small><strong id="npm-downloads">Loading…</strong><small id="npm-period">Since the first release</small></div>
-</div></header>
+<div class="stat"><small>Latest published npm version</small><strong><a id="npm-version" href="${npm}">View on npm</a></strong><small>burner-cc</small></div>
+<div class="stat"><small>Burner CC npm downloads</small><strong id="npm-downloads">Loading…</strong><small id="npm-period">Since the first release</small></div>
+</div>
+<p><code>npm install -g burner-cc</code> · <a href="${npm}">View burner-cc on npm</a></p></header>
 <section id="results"><h2>Benchmark results</h2>
 <p>Burner got ${native.models[0].correct}/${native.models[0].n} shared requests right with native inputs and ${promptOnly.models[0].correct}/${promptOnly.models[0].n} with prompts alone. On multi-turn cases, Burner scored ${first.models[0].correct}/${first.models[0].n} against a best peer first-turn result of ${Math.max(...first.models.slice(1).map(row => row.correct))}/${first.models[0].n}.</p>
 <div class="grid">${bars('Shared intents · native inputs', native.models)}${bars('Shared intents · prompt only', promptOnly.models)}
