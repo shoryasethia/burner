@@ -1,6 +1,6 @@
 import { readdirSync, statSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { CLAUDE_HOME } from './config.js';
+import { CLAUDE_HOME, CODEX_HOME } from './config.js';
 
 function claudeProjectsRoot(claudeHome = CLAUDE_HOME) {
   return path.join(claudeHome, 'projects');
@@ -86,7 +86,7 @@ function readSessionTitle(mainFile) {
 // "<sessionId>/subagents/agent-*.jsonl" files sit alongside it and are
 // billed separately by the API, so their cost is real but attributed back
 // to the parent session rather than shown as their own session.
-export function discoverSessions(claudeHome) {
+export function discoverClaudeSessions(claudeHome, { skipTitles = false } = {}) {
   const root = claudeProjectsRoot(claudeHome);
   const files = walk(root);
 
@@ -115,7 +115,10 @@ export function discoverSessions(claudeHome) {
   const result = [...sessions.values()].filter((s) => s.mainFile);
 
   for (const s of result) {
-    s.mtime = statSync(s.mainFile).mtimeMs;
+    const stat = statSync(s.mainFile, { throwIfNoEntry: false });
+    if (!stat) continue;
+    s.mtime = stat.mtimeMs;
+    if (skipTitles) continue;
     const { title, slug } = readSessionTitle(s.mainFile) ?? {};
     s.customTitle = title ?? null;
     s.slug = slug ?? null;
@@ -123,7 +126,33 @@ export function discoverSessions(claudeHome) {
   }
 
   result.sort((a, b) => b.mtime - a.mtime);
-  return result;
+  return result.filter(s => s.mtime != null);
+}
+
+export function discoverSessions(claudeHome, codexHome = CODEX_HOME, options) {
+  const titles = new Map();
+  try {
+    for (const line of readFileSync(path.join(codexHome, 'session_index.jsonl'), 'utf8').split('\n')) {
+      try {
+        const row = JSON.parse(line);
+        if (typeof row.thread_name === 'string' && row.thread_name.trim()) titles.set(row.id, row.thread_name);
+      } catch { /* skip incomplete lines */ }
+    }
+  } catch { /* the index is optional */ }
+
+  const codex = new Map();
+  for (const dir of ['sessions', 'archived_sessions']) {
+    for (const file of walk(path.join(codexHome, dir))) {
+      const match = path.basename(file).match(/^rollout-.*-([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.jsonl$/i);
+      if (!match) continue;
+      const sessionId = match[1].toLowerCase();
+      const mtime = statSync(file, { throwIfNoEntry: false })?.mtimeMs;
+      if (mtime == null || (codex.get(sessionId)?.mtime ?? -Infinity) >= mtime) continue;
+      const title = titles.get(sessionId) ?? null;
+      codex.set(sessionId, { sessionId, agent: 'codex', title, customTitle: title, mainFile: file, subagentFiles: [], mtime });
+    }
+  }
+  return [...discoverClaudeSessions(claudeHome, options), ...codex.values()].sort((a, b) => b.mtime - a.mtime);
 }
 
 export function findSession(idOrPrefix) {

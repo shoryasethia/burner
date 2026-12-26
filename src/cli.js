@@ -12,7 +12,7 @@ import { tagFromCli, trainFromTags, fetchSweChat, readJsonl, resolveCurrentSessi
 import { readHookPayload, tagSessionAtEnd } from './tag-end.js';
 
 const HELP = `
-  burner - what your Claude Code sessions cost, and what they were for
+  burner - usage receipts for Claude Code and Codex
 
   Usage
     burner                          open the web app (report + settings) on 127.0.0.1:4777
@@ -32,7 +32,8 @@ const HELP = `
     burner pricing refresh          fetch fresh public prices now
     burner model train [--swe-chat] [--data FILE.jsonl] [--prior]   learn from your tags (+ optional public labels)
 
-  Filters: --project <name>  --from YYYY-MM-DD  --to YYYY-MM-DD  --json  --offline
+  List, report and receipt filters: --agent claude|codex  --project <name>  --from YYYY-MM-DD  --to YYYY-MM-DD
+  Options: --json  --offline
   Files:   ${HOME}
 `;
 
@@ -49,7 +50,10 @@ function parseArgs(argv) {
     else if (a === '--clear') opts.clear = true;
     else if (a === '--swe-chat') opts.sweChat = true;
     else if (a === '--prior') opts.prior = true;
-    else if (['--project', '--from', '--to', '--session', '--reason', '--port'].includes(a)) opts[a.slice(2)] = argv[++i];
+    else if (a === '--agent') {
+      opts.agent = argv[++i];
+      if (!['claude', 'codex'].includes(opts.agent)) throw new Error('--agent expects claude or codex');
+    } else if (['--project', '--from', '--to', '--session', '--reason', '--port'].includes(a)) opts[a.slice(2)] = argv[++i];
     else if (a === '--data') opts.file = argv[++i];
     else opts._.push(a);
   }
@@ -68,16 +72,17 @@ function openUrl(target) {
 
 function printList(data) {
   const label = Object.fromEntries(data.categories.map((c) => [c.id, c.label]));
-  const header = [pad('DATE', 10), pad('TITLE', 30), pad('PROJECT', 16), pad('CATEGORY', 15), pad('MODEL', 20), pad('TOKENS', 8), pad('COST', 9)].join('  ');
+  const header = [pad('DATE', 10), pad('AGENT', 6), pad('TITLE', 30), pad('PROJECT', 16), pad('CATEGORY', 15), pad('MODEL', 20), pad('TOKENS', 8), pad('COST', 9)].join('  ');
   console.log('\n  ' + header + '\n  ' + '─'.repeat(header.length));
   for (const s of data.sessions) {
     const model = s.models.map((m) => m.rawModel).join('+') || '-';
     const cat = (label[s.category] ?? s.category) + (s.categorySource === 'learned' ? '?' : '');
-    console.log('  ' + [pad(s.date, 10), pad(s.title, 30), pad(s.project, 16), pad(cat, 15), pad(model, 20), pad(fmtTok(s.totalTokens.total), 8), pad(fmtCost(s.totalCost.total) + (s.hasUnpriced ? '*' : ''), 9)].join('  '));
+    console.log('  ' + [pad(s.date, 10), pad(s.agent, 6), pad(s.title, 30), pad(s.project, 16), pad(cat, 15), pad(model, 20), pad(fmtTok(s.totalTokens.total), 8), pad(fmtCost(s.totalCost.total) + (s.hasUnpriced ? '*' : ''), 9)].join('  '));
   }
   const tok = data.sessions.reduce((a, s) => a + s.totalTokens.total, 0);
   const cost = data.sessions.reduce((a, s) => a + s.totalCost.total, 0);
   console.log(`\n  ${data.sessions.length} sessions | ${fmtTok(tok)} tokens | ${fmtCost(cost)} | pricing ${data.pricing.source}`);
+  if (data.sessions.some((s) => s.agent === 'codex')) console.log('  Codex costs are API-price estimates.');
   if (data.unpricedModels.length) console.log(`  * $0 until priced: ${data.unpricedModels.join(', ')} - set rates on Settings -> Pricing`);
   console.log('');
 }
@@ -152,7 +157,7 @@ async function main() {
   }
 
   if (cmd === 'serve') {
-    const { startServer } = await import('./server.js');
+    const { startServer, serverBuild } = await import('./server.js');
     const want = Number(opts.port ?? 4777);
     let url;
     try {
@@ -161,7 +166,8 @@ async function main() {
     } catch (err) {
       if (err.code !== 'EADDRINUSE') throw err;
       const base = `http://127.0.0.1:${want}`;
-      const running = await fetch(base + '/api/state', { signal: AbortSignal.timeout(3000) }).then((r) => r.ok).catch(() => false);
+      const running = await fetch(base + '/api/health', { signal: AbortSignal.timeout(1000) })
+        .then(async (r) => r.ok && (await r.json()).build === serverBuild).catch(() => false);
       if (running) {
         console.log(`  burner is already running -> ${base}   (settings: ${base}/settings)`);
         if (opts.open) openUrl(base);
@@ -185,9 +191,10 @@ async function main() {
   mkdirSync(HOME, { recursive: true });
   if (cmd === 'receipt') {
     const needle = (sub ?? 'latest').toLowerCase();
-    const s = needle === 'latest' ? data.sessions[0] : data.sessions.find((x) => x.sessionId.startsWith(needle) || x.title.toLowerCase().includes(needle));
+    const s = needle === 'latest' ? data.sessions[0] : data.sessions.find((x) => x.sessionId === needle)
+      ?? data.sessions.find((x) => x.sessionId.startsWith(needle) || x.title.toLowerCase().includes(needle));
     if (!s) throw new Error(`no session matching "${sub}" - try "burner list"`);
-    const file = path.join(HOME, `receipt-${s.sessionId.slice(0, 8)}.html`);
+    const file = path.join(HOME, receiptFilename(s));
     writeFileSync(file, renderReceipt(s, data.categories), 'utf-8');
     console.log('  receipt -> ' + file);
     if (opts.open) openUrl(file);
@@ -195,7 +202,7 @@ async function main() {
   }
 
   if (cmd === 'report') {
-    for (const s of data.sessions) writeFileSync(path.join(HOME, `receipt-${s.sessionId.slice(0, 8)}.html`), renderReceipt(s, data.categories), 'utf-8');
+    for (const s of data.sessions) writeFileSync(path.join(HOME, receiptFilename(s)), renderReceipt(s, data.categories), 'utf-8');
     const file = path.join(HOME, 'report.html');
     writeFileSync(file, renderReport(data, { served: false }), 'utf-8');
     const untagged = data.sessions.filter((s) => s.category === UNTAGGED.id).length;
@@ -206,6 +213,11 @@ async function main() {
 
   console.log(HELP);
   process.exitCode = 1;
+}
+
+function receiptFilename(session) {
+  const id = session.agent === 'codex' ? session.sessionId : session.sessionId.slice(0, 8);
+  return `receipt-${id}.html`;
 }
 
 main().catch((err) => {

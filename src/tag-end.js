@@ -1,9 +1,10 @@
 // SessionEnd hook: tag from local signals only (learned model, project default). No API calls.
 
-import { discoverSessions } from './discover.js';
+import { discoverClaudeSessions } from './discover.js';
 import { parseTranscript } from './parse.js';
 import { loadConfig, UNTAGGED } from './config.js';
 import { loadTags, setTag, resolveSessionProject } from './tags.js';
+import { buildFeedback, definitionKey } from './category-model.js';
 import {
   allowedCategories,
   buildDigest,
@@ -36,11 +37,12 @@ export async function tagSessionAtEnd({ sessionId } = {}) {
   const id = sessionId ?? process.env.CLAUDE_SESSION_ID;
   if (!id || id.includes('${')) return { ok: false, skipped: true, reason: 'no session id' };
 
-  const sessions = discoverSessions();
+  const sessions = discoverClaudeSessions();
   const s = sessions.find((x) => x.sessionId === id || x.sessionId.startsWith(id));
   if (!s) return { ok: false, skipped: true, reason: 'session not found yet' };
 
-  const existing = loadTags()[s.sessionId];
+  const tags = loadTags();
+  const existing = tags[s.sessionId];
   if (existing && ['skill', 'manual'].includes(existing.source)) {
     return { ok: true, skipped: true, reason: 'already tagged', category: existing.category };
   }
@@ -50,10 +52,12 @@ export async function tagSessionAtEnd({ sessionId } = {}) {
   const allowed = allowedCategories(project, cfg);
   const allowedIds = allowed.map((c) => c.id);
   const digest = buildDigest(parsed, { title: s.customTitle ?? parsed.digest.aiTitle, projectName: project.name });
-  const learned = usableModel(loadLearned());
+  const learned = usableModel(loadLearned(cfg.categories));
 
-  let resolved = resolveCategory({ tag: existing, project, cfg, digest, learned });
-  if (resolved.category === UNTAGGED.id && learned) {
+  let resolved = resolveCategory({
+    project, cfg, digest, learned, sessionId: s.sessionId, feedback: buildFeedback(tags, cfg.categories),
+  });
+  if (resolved.category === UNTAGGED.id && learned && cfg.tagging.learned !== false) {
     const p = predictLearned(learned, digest, allowedIds);
     if (p && p.confidence >= SESSION_END_CONFIDENCE) {
       resolved = { category: p.category, source: 'session-end', confidence: p.confidence };
@@ -67,6 +71,7 @@ export async function tagSessionAtEnd({ sessionId } = {}) {
   setTag(s.sessionId, {
     category: resolved.category,
     source: 'session-end',
+    definitionKey: definitionKey(cfg.categories),
     reason: resolved.source === 'project' ? 'project default' : `auto (${resolved.source})`,
     confidence: resolved.confidence ?? null,
   });

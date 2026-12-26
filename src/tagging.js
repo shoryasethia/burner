@@ -5,7 +5,8 @@ import { discoverSessions } from './discover.js';
 import { parseTranscript } from './parse.js';
 import { loadConfig, mapLegacyCategory } from './config.js';
 import { loadTags, setTag, resolveSessionProject } from './tags.js';
-import { allowedCategories, buildDigest, trainLearned, saveLearned, loadPrior, loadUserModel, learnFromTag, evaluateLeaveOneOut, LOCAL_WEIGHT } from './classifier.js';
+import { allowedCategories, buildDigest, trainLearned, saveLearned, loadPrior, loadUserModel, loadLearned, learnFromTag, evaluateLeaveOneOut, LOCAL_WEIGHT, resolveCategory, alignModel } from './classifier.js';
+import { buildFeedback, correctionTerms } from './category-model.js';
 
 function samePath(a, b) {
   const n = (p) => path.resolve(p).replace(/[\\/]+$/, '').toLowerCase();
@@ -16,43 +17,72 @@ function samePath(a, b) {
 // ${CLAUDE_SESSION_ID} in skills; when it doesn't, fall back to the newest
 // transcript whose working directory is this one.
 export function resolveCurrentSession(explicit, cwd = process.cwd()) {
-  const id = [explicit, process.env.CLAUDE_SESSION_ID].find((v) => v && !v.includes('${') && v.trim());
+  const id = [explicit, process.env.CODEX_THREAD_ID, process.env.CLAUDE_SESSION_ID].find((v) => v && !v.includes('${') && v.trim());
   const sessions = discoverSessions();
   if (id) {
-    const s = sessions.find((x) => x.sessionId === id || x.sessionId.startsWith(id));
+    const s = sessions.find((x) => x.sessionId === id) ?? sessions.find((x) => x.sessionId.startsWith(id));
     if (s) return s;
+    if (id === explicit) return null;
   }
   for (const s of sessions.slice(0, 40)) {
-    const { digest } = parseTranscript(s.mainFile);
+    const { digest } = parseTranscript(s.mainFile, s.agent);
     if (digest.cwd && samePath(digest.cwd, cwd)) return s;
   }
   return sessions[0] ?? null;
 }
 
-// A tag you set yourself is learned on the spot (counts are additive), so the
-// model improves without waiting for "Train from my tags". Never throws: a
-// tag must not fail because the model file couldn't be written.
-export function rememberTag(sessionId, digest, category, previous = null) {
-  try {
-    if (!digest?.prompts?.length) return;
-    const prev = previous && ['skill', 'manual'].includes(previous.source) ? previous.category : null;
-    saveLearned(learnFromTag(loadUserModel(), { sessionId, digest, category, previous: prev }));
-  } catch { /* the tag itself is already saved */ }
+// Save the pair with the tag so a retry replaces one example and clearing
+// the tag immediately removes its vote. Task segments cover only part of a session.
+export function saveExplicitTag(sessionId, digest, project, cfg, tag) {
+  if (tag.segment || !digest) return setTag(sessionId, tag);
+  const tags = loadTags();
+  const previous = tags[sessionId];
+  const prediction = resolveCategory({
+    sessionId, digest, project, cfg, learned: loadLearned(cfg.categories),
+    feedback: buildFeedback(tags, cfg.categories),
+    tag: previous?.source === 'session-end' ? previous : null,
+  });
+  let correction;
+  if (previous?.category === tag.category && previous.correction) {
+    correction = previous.correction;
+  } else if (prediction.source !== 'none' && prediction.category !== tag.category) {
+    const target = cfg.categories.find(c => c.id === tag.category);
+    correction = {
+      predicted: prediction.category, chosen: tag.category, source: prediction.source,
+      description: target.description ?? '', terms: correctionTerms(digest),
+    };
+  }
+  const entry = setTag(sessionId, { ...tag, correction });
+  if (digest.prompts?.length) {
+    setImmediate(() => {
+      try {
+        const current = loadTags()[sessionId];
+        if (current?.category !== entry.category || current.at !== entry.at) return;
+        const model = alignModel(loadUserModel(), cfg.categories);
+        const updated = learnFromTag(model, { sessionId, digest, category: entry.category });
+        saveLearned(alignModel(updated, loadConfig().categories));
+      } catch (error) {
+        console.error('Burner saved the tag but could not update the personal model:', error.message);
+      }
+    });
+  }
+  return entry;
 }
 
-export function tagFromCli({ category, session, reason, task, source = 'skill' }) {
+export function tagFromCli({ category, session, reason, task, source }) {
   const cfg = loadConfig();
   const s = resolveCurrentSession(session);
-  if (!s) throw new Error('no Claude Code sessions found');
-  const { digest } = parseTranscript(s.mainFile);
-  const project = resolveSessionProject(s.sessionId, digest.cwd, cfg);
+  if (!s) throw new Error('no matching session found');
+  const parsed = parseTranscript(s.mainFile, s.agent);
+  const project = resolveSessionProject(s.sessionId, parsed.digest.cwd, cfg);
   const allowed = allowedCategories(project, cfg).map((c) => c.id);
   if (!allowed.includes(category)) {
     throw new Error(`"${category}" is not a category for project ${project.name}. Use one of: ${allowed.join(', ')}`);
   }
-  const previous = loadTags()[s.sessionId];
-  const entry = setTag(s.sessionId, { category, source, reason, segment: !!task });
-  if (!task) rememberTag(s.sessionId, buildDigest(parseTranscript(s.mainFile), { title: s.customTitle, projectName: project.name }), category, previous);
+  const digest = buildDigest(parsed, { title: s.title, projectName: project.name });
+  const entry = saveExplicitTag(s.sessionId, digest, project, cfg, {
+    category, source: source ?? (s.agent === 'codex' ? 'manual' : 'skill'), reason, segment: !!task,
+  });
   return { sessionId: s.sessionId, project: project.name, ...entry };
 }
 
@@ -99,7 +129,8 @@ export async function trainFromTags({ prior = [], localWeight = LOCAL_WEIGHT, bo
       if (!t || !['skill', 'manual'].includes(t.source)) continue;
       const digest = a.digests.get(s.sessionId);
       if (!digest?.prompts?.length) continue;
-      examples.push({ digest, category: mapLegacyCategory(t.category), weight: localWeight, source: 'local', sessionId: s.sessionId });
+      const category = mapLegacyCategory(t.category, a.config.categories);
+      if (a.config.categories.some(c => c.id === category)) examples.push({ digest, category, weight: localWeight, source: 'local', sessionId: s.sessionId });
     }
     for (const p of prior) {
       const text = String(p.text ?? '').trim();
@@ -116,7 +147,7 @@ export async function trainFromTags({ prior = [], localWeight = LOCAL_WEIGHT, bo
     const cv = evaluateLeaveOneOut(own, { version: model.version ?? 2 });
     const cvOld = evaluateLeaveOneOut(own, { version: 1 });
     if (cv) model.eval = { ...cv, previousAccuracy: cvOld?.accuracy ?? null, at: new Date().toISOString() };
-    saveLearned(model);
+    saveLearned(alignModel(model, a.config.categories));
     const localCount = examples.filter((e) => e.source === 'local').length;
     return {
       ok: true,

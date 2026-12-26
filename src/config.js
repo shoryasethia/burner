@@ -6,6 +6,7 @@ import { cleanActuals } from './calibrate.js';
 
 export const HOME = process.env.BURNER_HOME ?? path.join(os.homedir(), '.burner');
 export const CLAUDE_HOME = process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude');
+export const CODEX_HOME = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex');
 export const FILES = {
   config: path.join(HOME, 'config.yaml'),
   pricing: path.join(HOME, 'pricing.yaml'),
@@ -31,7 +32,8 @@ export const DEFAULT_CATEGORIES = [
 
 // Ids from earlier versions, mapped to the current set.
 export const LEGACY_CATEGORY_IDS = { feature: 'coding', refactor: 'coding', testing: 'coding', devops: 'coding', bugfix: 'debugging', docs: 'writing', data: 'analysis' };
-export const mapLegacyCategory = (id) => LEGACY_CATEGORY_IDS[id] ?? id;
+export const mapLegacyCategory = (id, categories) =>
+  categories?.some(c => c.id === id) ? id : LEGACY_CATEGORY_IDS[id] ?? id;
 
 export const THEMES = ['paper', 'thermal', 'matrix', 'dark'];
 export const RANGES = ['all', '7', '30', '90', 'custom'];
@@ -41,7 +43,7 @@ export const UNTAGGED = { id: 'untagged', label: 'Untagged', color: '#a8a29e', d
 // Tagging levels, lowest to highest — mirrors Claude Code's effort slider.
 export const TAGGING_LEVELS = [
   { id: 'off', label: 'Off', description: 'Never tag. Sessions stay untagged unless the project has a default. Burner removes the global /burner-tag skill and hooks from ~/.claude.' },
-  { id: 'manual', label: 'Manual', description: 'Only when you run /burner-tag. Burner keeps the skill installed globally.' },
+  { id: 'manual', label: 'Manual', description: 'Run /burner-tag to save a tag in Claude Code. Reports can classify sessions automatically.' },
   { id: 'session', label: 'Session end', description: 'SessionEnd hook tags using your trained local model (and project default). No API calls and no CLAUDE.md edits.' },
 ];
 
@@ -52,6 +54,7 @@ export function defaultConfig() {
     projects: [],
     tagging: {
       level: 'manual',
+      definitions: true,
       learned: true,
     },
     billing: { actuals: [] },
@@ -79,7 +82,6 @@ const CONFIG_HEADER = '# burner config — edited from the Settings page (burner
 function normalizeConfig(raw) {
   const base = defaultConfig();
   const cfg = { ...base, ...(raw ?? {}) };
-  if (Array.isArray(cfg.categories) && cfg.categories.some((x) => LEGACY_CATEGORY_IDS[x?.id]) && !cfg.categories.some((x) => x?.id === 'coding')) cfg.categories = null;
   cfg.categories = Array.isArray(cfg.categories) && cfg.categories.length
     ? cfg.categories.filter((c) => c?.id).map((c) => ({ id: String(c.id), label: c.label ?? c.id, color: c.color ?? '#888888', description: c.description ?? '' }))
     : base.categories;
@@ -87,8 +89,8 @@ function normalizeConfig(raw) {
     ? cfg.projects.filter((p) => p?.name).map((p) => ({
         name: String(p.name),
         paths: (p.paths ?? []).map(String),
-        categories: [...new Set((p.categories ?? []).map(String).map(mapLegacyCategory))],
-        defaultCategory: p.defaultCategory ? mapLegacyCategory(p.defaultCategory) : null,
+        categories: [...new Set((p.categories ?? []).map(id => mapLegacyCategory(String(id), cfg.categories)))],
+        defaultCategory: p.defaultCategory ? mapLegacyCategory(p.defaultCategory, cfg.categories) : null,
       }))
     : [];
   cfg.tagging = { ...base.tagging, ...(cfg.tagging ?? {}) };
@@ -138,7 +140,7 @@ export function savePricingOverrides(models) {
     clean[id] = {};
     for (const k of ['input', 'output', 'cacheWrite5m', 'cacheWrite1h', 'cacheRead']) clean[id][k] = Number(r[k]) || 0;
   }
-  writeAtomic(FILES.pricing, '# USD per million tokens. Edited from the Pricing page; models not listed use fetched public rates (Claude) or $0.\n' + stringifyYaml({ models: clean }) + '\n');
+  writeAtomic(FILES.pricing, '# USD per million tokens. Edited from the Pricing page. Burner uses public rates where available.\n' + stringifyYaml({ models: clean }) + '\n');
   return clean;
 }
 

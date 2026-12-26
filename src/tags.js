@@ -1,4 +1,5 @@
 import { FILES, readJson, writeJson, resolveProject } from './config.js';
+import { forgetExample, loadUserModel, saveLearned } from './classifier.js';
 
 // tags.json: { [sessionId]: { category, source, at, reason?, confidence?, model?, segments: [{ category, at, reason? }] } }
 //   source: skill | manual
@@ -13,7 +14,7 @@ export function saveTags(tags) {
   writeJson(FILES.tags, tags);
 }
 
-export function setTag(sessionId, { category, source, reason, confidence, model, segment = false, at }) {
+export function setTag(sessionId, { category, source, reason, confidence, model, correction, definitionKey, segment = false, at }) {
   const tags = loadTags();
   const now = at ?? new Date().toISOString();
   const prev = tags[sessionId];
@@ -21,6 +22,9 @@ export function setTag(sessionId, { category, source, reason, confidence, model,
   entry.category = category;
   entry.source = source;
   entry.at = now;
+  if (definitionKey) entry.definitionKey = definitionKey;
+  if (correction) entry.correction = correction;
+  else delete entry.correction;
   if (reason) entry.reason = String(reason).slice(0, 300);
   else delete entry.reason;
   if (confidence != null) entry.confidence = confidence;
@@ -37,6 +41,8 @@ export function clearTag(sessionId) {
   const tags = loadTags();
   delete tags[sessionId];
   saveTags(tags);
+  const model = loadUserModel();
+  if (forgetExample(model, sessionId)) saveLearned(model);
 }
 
 // Splits a session's turns across its task segments by timestamp.

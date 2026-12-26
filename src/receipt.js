@@ -62,7 +62,12 @@ const TAGLINES = [
   'burned so you don\'t have to guess',
   'classified and costed',
 ];
-const SOURCE_LABEL = { skill: 'TAGGED BY CLAUDE', manual: 'TAGGED BY YOU', 'end-model': 'SESSION-END (legacy)', 'session-end': 'SESSION-END AUTO', learned: 'LEARNED GUESS', project: 'PROJECT DEFAULT', none: 'NOT TAGGED' };
+const SOURCE_LABEL = {
+  skill: 'TAGGED BY CLAUDE', manual: 'TAGGED BY YOU', 'end-model': 'SESSION-END (legacy)',
+  'session-end': 'SESSION-END AUTO', definition: 'CATEGORY MATCH', learned: 'LEARNED GUESS',
+  intent: 'INTENT MODEL', semantic: 'DESCRIPTION SIMILARITY', feedback: 'SIMILAR CORRECTION',
+  project: 'PROJECT DEFAULT', none: 'NOT TAGGED',
+};
 
 function money(n, unpriced) {
   if (unpriced) return '—';
@@ -180,18 +185,19 @@ export function renderReceipt(session, categories, { served = false, theme = nul
 
   const sourceLabel = SOURCE_LABEL[session.categorySource] ?? 'AUTO';
   const picker = served
-    ? `<select id="catPick" title="change category">${categories.map((c) => `<option value="${esc(c.id)}"${c.id === session.category ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select>`
+    ? `<span class="dot" style="background:${catVar(cat.id)}"></span><select id="catPick" title="change category">${categories.map((c) => `<option value="${esc(c.id)}"${c.id === session.category ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select>`
     : `<span class="cat-badge" style="background:${catVar(cat.id)}">${esc(cat.label)}</span>`;
 
   const mainModels = session.mainModels ?? session.models;
+  const agentLabel = session.agent === 'codex' ? 'CODEX' : 'CLAUDE CODE';
   const copyLines = [
-    'CLAUDE CODE — AGENTIC SESSION RECEIPT',
+    `${agentLabel} — AGENTIC SESSION RECEIPT`,
     `SESSION: ${session.title}  DATE: ${shortDate(session.date)}  PROJECT: ${session.project}`,
     `INTENT: ${cat.label} (${sourceLabel})`,
     '-'.repeat(40),
     ...mainModels.map((m) => `${m.rawModel}: ${fmtTok(m.tokens.input + m.tokens.output + m.tokens.cacheWrite5m + m.tokens.cacheWrite1h + m.tokens.cacheRead)} ${m.unpriced ? '$0 (unpriced)' : fmtUsd(m.cost.total)}`),
     '-'.repeat(40),
-    `TOTAL: ${fmtUsd(session.totalCost.total)}`,
+    `TOTAL${session.agent === 'codex' ? ' API-PRICE ESTIMATE' : ''}: ${fmtUsd(session.totalCost.total)}`,
     '~ BURNER ~',
   ];
 
@@ -260,7 +266,7 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
 </div>
 
 <div class="receipt" id="receipt">
-  <h1>CLAUDE CODE</h1>
+  <h1>${agentLabel}</h1>
   <div class="subtitle">AGENTIC SESSION RECEIPT</div>
   <div class="tagline">-- ${tagline} --</div>
   <hr class="rule" />
@@ -306,7 +312,7 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
   <div class="footer brand">~ B U R N E R ~</div>
 </div>
 
-<div class="disclaimer">not official billing${session.billingSource === 'cost-state' ? ' · totals from Claude Code cost-state (matches /usage-style session accounting)' : ''}${session.hasUnpriced ? ' · unpriced models counted as $0' : ''}</div>
+<div class="disclaimer">${session.agent === 'codex' ? 'API-price estimate · subscription charges are separate' : 'not official billing'}${session.billingSource === 'cost-state' ? ' · totals from Claude Code cost-state (matches /usage-style session accounting)' : ''}${session.hasUnpriced ? ' · unpriced models counted as $0' : ''}</div>
 <div class="toast" id="toast"></div>
 
 <script>${readVendor('html2canvas.min.js') ?? ''}</script>

@@ -1,0 +1,3047 @@
+{
+  "versions": {
+    "codeburn": "2dac5e8a1f37cf90dcdb1bdacf9441045bc7b03b",
+    "dashboard": "a5e9e65ff1e81cd26afbae0f8670cb8d2529dd7c",
+    "ledger": "1a75e8ba0f219f9755648f343629e4cb757c182b"
+  },
+  "casesHash": "d44404e93ba2264d72a57c5adb02618841be87009f43bfa8f7fd57eafa292f88",
+  "modelHash": "7aab3ec70d9f0959cce0d28b571137109b2d5d9f4f80aa58279626b2e8877844",
+  "tables": [
+    {
+      "title": "Shared intents · native inputs",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 24,
+          "correct": 18,
+          "untagged": 1,
+          "accuracy": 0.75,
+          "interval": [
+            0.5510017468789357,
+            0.8800079652065766
+          ],
+          "macroF1": 0.8042328042328042
+        },
+        {
+          "name": "CodeBurn",
+          "n": 24,
+          "correct": 17,
+          "untagged": 0,
+          "accuracy": 0.7083333333333334,
+          "interval": [
+            0.508319363412903,
+            0.8508553966583573
+          ],
+          "macroF1": 0.6214424951267057
+        },
+        {
+          "name": "Ledger",
+          "n": 24,
+          "correct": 17,
+          "untagged": 0,
+          "accuracy": 0.7083333333333334,
+          "interval": [
+            0.508319363412903,
+            0.8508553966583573
+          ],
+          "macroF1": 0.6214424951267057
+        },
+        {
+          "name": "Claude Code Dashboard",
+          "n": 24,
+          "correct": 9,
+          "untagged": 0,
+          "accuracy": 0.375,
+          "interval": [
+            0.21159133433631458,
+            0.5729038096209293
+          ],
+          "macroF1": 0.3090676883780332
+        }
+      ]
+    },
+    {
+      "title": "Shared intents · prompt only",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 24,
+          "correct": 13,
+          "untagged": 5,
+          "accuracy": 0.5416666666666666,
+          "interval": [
+            0.35074553553106635,
+            0.7210894164831857
+          ],
+          "macroF1": 0.6571428571428571
+        },
+        {
+          "name": "CodeBurn",
+          "n": 24,
+          "correct": 5,
+          "untagged": 0,
+          "accuracy": 0.20833333333333334,
+          "interval": [
+            0.0924468910478809,
+            0.40470844485235474
+          ],
+          "macroF1": 0.34074074074074073
+        },
+        {
+          "name": "Ledger",
+          "n": 24,
+          "correct": 5,
+          "untagged": 0,
+          "accuracy": 0.20833333333333334,
+          "interval": [
+            0.0924468910478809,
+            0.40470844485235474
+          ],
+          "macroF1": 0.34074074074074073
+        },
+        {
+          "name": "Claude Code Dashboard",
+          "n": 24,
+          "correct": 9,
+          "untagged": 0,
+          "accuracy": 0.375,
+          "interval": [
+            0.21159133433631458,
+            0.5729038096209293
+          ],
+          "macroF1": 0.3090676883780332
+        }
+      ]
+    },
+    {
+      "title": "Shared intents + planning",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 32,
+          "correct": 25,
+          "untagged": 1,
+          "accuracy": 0.78125,
+          "interval": [
+            0.6124466920955516,
+            0.8897630306846815
+          ],
+          "macroF1": 0.8236874236874236
+        },
+        {
+          "name": "CodeBurn",
+          "n": 32,
+          "correct": 22,
+          "untagged": 0,
+          "accuracy": 0.6875,
+          "interval": [
+            0.514330003019676,
+            0.8204764788338126
+          ],
+          "macroF1": 0.6296814296814297
+        },
+        {
+          "name": "Ledger",
+          "n": 32,
+          "correct": 22,
+          "untagged": 0,
+          "accuracy": 0.6875,
+          "interval": [
+            0.514330003019676,
+            0.8204764788338126
+          ],
+          "macroF1": 0.6296814296814297
+        }
+      ]
+    },
+    {
+      "title": "Multi-turn · shared intents · majority vote adapter",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 18,
+          "correct": 12,
+          "untagged": 3,
+          "accuracy": 0.6666666666666666,
+          "interval": [
+            0.4374906934425036,
+            0.8372144563633714
+          ],
+          "macroF1": 0.7410256410256411
+        },
+        {
+          "name": "CodeBurn",
+          "n": 18,
+          "correct": 6,
+          "untagged": 8,
+          "accuracy": 0.3333333333333333,
+          "interval": [
+            0.1627855436366286,
+            0.5625093065574964
+          ],
+          "macroF1": 0.25
+        },
+        {
+          "name": "Ledger",
+          "n": 18,
+          "correct": 6,
+          "untagged": 8,
+          "accuracy": 0.3333333333333333,
+          "interval": [
+            0.1627855436366286,
+            0.5625093065574964
+          ],
+          "macroF1": 0.25
+        },
+        {
+          "name": "Claude Code Dashboard",
+          "n": 18,
+          "correct": 5,
+          "untagged": 0,
+          "accuracy": 0.2777777777777778,
+          "interval": [
+            0.12499569146355474,
+            0.5087307754619452
+          ],
+          "macroF1": 0.14492753623188406
+        }
+      ]
+    },
+    {
+      "title": "Multi-turn · shared intents · first turn adapter",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 18,
+          "correct": 12,
+          "untagged": 3,
+          "accuracy": 0.6666666666666666,
+          "interval": [
+            0.4374906934425036,
+            0.8372144563633714
+          ],
+          "macroF1": 0.7410256410256411
+        },
+        {
+          "name": "codeburnFirst",
+          "n": 18,
+          "correct": 13,
+          "untagged": 0,
+          "accuracy": 0.7222222222222222,
+          "interval": [
+            0.49126922453805477,
+            0.8750043085364452
+          ],
+          "macroF1": 0.6529304029304029
+        },
+        {
+          "name": "ledgerFirst",
+          "n": 18,
+          "correct": 13,
+          "untagged": 0,
+          "accuracy": 0.7222222222222222,
+          "interval": [
+            0.49126922453805477,
+            0.8750043085364452
+          ],
+          "macroF1": 0.6529304029304029
+        },
+        {
+          "name": "dashboardFirst",
+          "n": 18,
+          "correct": 6,
+          "untagged": 0,
+          "accuracy": 0.3333333333333333,
+          "interval": [
+            0.1627855436366286,
+            0.5625093065574964
+          ],
+          "macroF1": 0.24675324675324672
+        }
+      ]
+    },
+    {
+      "title": "Starter taxonomy · eight categories",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 64,
+          "correct": 55,
+          "untagged": 2,
+          "accuracy": 0.859375,
+          "interval": [
+            0.7538349160536257,
+            0.9242151299358556
+          ],
+          "macroF1": 0.8682973459289249
+        }
+      ]
+    },
+    {
+      "title": "Ambiguous requests · abstention stress test",
+      "models": [
+        {
+          "name": "Burner",
+          "n": 12,
+          "correct": 12,
+          "untagged": 12,
+          "accuracy": 1,
+          "interval": [
+            0.7574992425007574,
+            1
+          ],
+          "macroF1": 1
+        },
+        {
+          "name": "CodeBurn",
+          "n": 12,
+          "correct": 0,
+          "untagged": 0,
+          "accuracy": 0,
+          "interval": [
+            0,
+            0.2425007574992425
+          ],
+          "macroF1": 0
+        },
+        {
+          "name": "Ledger",
+          "n": 12,
+          "correct": 0,
+          "untagged": 0,
+          "accuracy": 0,
+          "interval": [
+            0,
+            0.2425007574992425
+          ],
+          "macroF1": 0
+        },
+        {
+          "name": "Claude Code Dashboard",
+          "n": 12,
+          "correct": 0,
+          "untagged": 0,
+          "accuracy": 0,
+          "interval": [
+            0,
+            0.2425007574992425
+          ],
+          "macroF1": 0
+        }
+      ]
+    }
+  ],
+  "custom": {
+    "newLabels": [
+      {
+        "prompt": "Reconcile deductions on the payslip",
+        "expected": "pay",
+        "actual": "pay"
+      },
+      {
+        "prompt": "Replace the keys for building access",
+        "expected": "ops",
+        "actual": "ops"
+      },
+      {
+        "prompt": "Schedule the annual statutory checks",
+        "expected": "risk",
+        "actual": "risk"
+      }
+    ],
+    "correction": {
+      "trainingPrompt": "Check salary statement access for the new auditor",
+      "predicted": "untagged",
+      "chosen": "ops",
+      "related": "Check salary statement access for the new auditor again",
+      "before": "untagged",
+      "after": "ops",
+      "afterRedefinition": "untagged"
+    }
+  },
+  "oneTurn": [
+    {
+      "id": "coding-1",
+      "expected": "coding",
+      "prompt": "Allow readers to save an article for later.",
+      "tools": [
+        "Read",
+        "Edit"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "coding-2",
+      "expected": "coding",
+      "prompt": "Split the permissions module into smaller pieces.",
+      "tools": [
+        "Read",
+        "Edit"
+      ],
+      "burner": "coding",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "coding-3",
+      "expected": "coding",
+      "prompt": "Render a skeleton while customer records load.",
+      "tools": [
+        "Edit"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "coding-4",
+      "expected": "coding",
+      "prompt": "Switch the jobs service over to the updated Redis client.",
+      "tools": [
+        "Read",
+        "Edit",
+        "Bash"
+      ],
+      "burner": "coding",
+      "burnerPrompt": "coding",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "coding-5",
+      "expected": "coding",
+      "prompt": "Give the command a dry run flag.",
+      "tools": [
+        "Edit"
+      ],
+      "burner": "coding",
+      "burnerPrompt": "coding",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "coding-6",
+      "expected": "coding",
+      "prompt": "Write a function that deduplicates rows by email.",
+      "tools": [],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "coding",
+      "codeburn": "coding",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "coding-7",
+      "expected": "coding",
+      "prompt": "Add pagination to the audit trail.",
+      "tools": [
+        "Read",
+        "Edit"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "coding",
+      "ledger": "coding",
+      "ledgerPrompt": "coding",
+      "codeburn": "coding",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "coding-8",
+      "expected": "coding",
+      "prompt": "Move currency formatting into a shared helper.",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "burner": "coding",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-1",
+      "expected": "debugging",
+      "prompt": "The countdown resets when I change tabs. Figure out why.",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-2",
+      "expected": "debugging",
+      "prompt": "Checkout works locally but returns 502 in staging.",
+      "tools": [
+        "Bash",
+        "Read"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-3",
+      "expected": "debugging",
+      "prompt": "Why am I getting a null pointer on the second request?",
+      "tools": [
+        "Read"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "learning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-4",
+      "expected": "debugging",
+      "prompt": "Resolve the crash when a filename ends in a space.",
+      "tools": [
+        "Read",
+        "Edit"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "debugging",
+      "ledger": "debugging",
+      "ledgerPrompt": "debugging",
+      "codeburn": "debugging",
+      "codeburnPrompt": "debugging"
+    },
+    {
+      "id": "debugging-5",
+      "expected": "debugging",
+      "prompt": "Uploaded thumbnails are blank since yesterday’s release.",
+      "tools": [
+        "Bash",
+        "Read",
+        "Edit"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-6",
+      "expected": "debugging",
+      "prompt": "The scheduled job ran twice. Identify the cause.",
+      "tools": [
+        "Grep",
+        "Read"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-7",
+      "expected": "debugging",
+      "prompt": "A recent change broke saved searches. Restore the behavior.",
+      "tools": [
+        "Read",
+        "Edit"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "debugging",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "debugging-8",
+      "expected": "debugging",
+      "prompt": "This worker finishes without creating the expected output.",
+      "tools": [
+        "Bash"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-1",
+      "expected": "research",
+      "prompt": "Which handler first sees the cookie after the request arrives?",
+      "tools": [
+        "Grep",
+        "Read"
+      ],
+      "burner": "debugging",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-2",
+      "expected": "research",
+      "prompt": "Look up whether the SDK still supports Python 3.10.",
+      "tools": [
+        "WebSearch",
+        "WebFetch"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-3",
+      "expected": "research",
+      "prompt": "Trace where the desktop app stores its bookmarks.",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-4",
+      "expected": "research",
+      "prompt": "Gather alternatives to our current PDF renderer.",
+      "tools": [
+        "WebSearch"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-5",
+      "expected": "research",
+      "prompt": "Does the vendor offer a sandbox environment?",
+      "tools": [
+        "WebFetch"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-6",
+      "expected": "research",
+      "prompt": "Inventory every caller of the retry wrapper.",
+      "tools": [
+        "Grep"
+      ],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "research-7",
+      "expected": "research",
+      "prompt": "Compare licensing across these log viewers.",
+      "tools": [
+        "WebSearch",
+        "Read"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "research-8",
+      "expected": "research",
+      "prompt": "Find where the list of allowed countries comes from.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "planning-1",
+      "expected": "planning",
+      "prompt": "Lay out a gradual path to deprecate our mobile endpoint.",
+      "tools": [
+        "TodoWrite"
+      ],
+      "burner": "planning",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "planning",
+      "ledgerPrompt": "coding",
+      "codeburn": "planning",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "planning-2",
+      "expected": "planning",
+      "prompt": "Before editing, decide which part of the migration should go first.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "planning-3",
+      "expected": "planning",
+      "prompt": "How should we sequence the work for offline sync?",
+      "tools": [],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "planning",
+      "ledgerPrompt": "planning",
+      "codeburn": "planning",
+      "codeburnPrompt": "planning"
+    },
+    {
+      "id": "planning-4",
+      "expected": "planning",
+      "prompt": "Estimate the effort and dependencies for supporting passkeys.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "planning-5",
+      "expected": "planning",
+      "prompt": "Propose a rollout with an explicit rollback step.",
+      "tools": [
+        "TodoWrite"
+      ],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "planning",
+      "ledgerPrompt": "outside",
+      "codeburn": "planning",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "planning-6",
+      "expected": "planning",
+      "prompt": "Brainstorm approaches to replacing the dashboard layout.",
+      "tools": [],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "planning",
+      "ledgerPrompt": "planning",
+      "codeburn": "planning",
+      "codeburnPrompt": "planning"
+    },
+    {
+      "id": "planning-7",
+      "expected": "planning",
+      "prompt": "What would a staged upgrade of the storage layer look like?",
+      "tools": [],
+      "burner": "planning",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "planning",
+      "ledgerPrompt": "planning",
+      "codeburn": "planning",
+      "codeburnPrompt": "planning"
+    },
+    {
+      "id": "planning-8",
+      "expected": "planning",
+      "prompt": "Build a roadmap for moving customers onto the new schema.",
+      "tools": [
+        "Write"
+      ],
+      "burner": "coding",
+      "burnerPrompt": "planning",
+      "dashboard": "coding",
+      "ledger": "coding",
+      "ledgerPrompt": "coding",
+      "codeburn": "coding",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "writing-1",
+      "expected": "writing",
+      "prompt": "Prepare customer-facing release notes for the export changes.",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-2",
+      "expected": "writing",
+      "prompt": "Make this apology sound less formal.",
+      "tools": [],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-3",
+      "expected": "writing",
+      "prompt": "Draft the page that explains our refund policy.",
+      "tools": [
+        "Write"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-4",
+      "expected": "writing",
+      "prompt": "Turn these meeting notes into a memo for leadership.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-5",
+      "expected": "writing",
+      "prompt": "Tighten the paragraph about retention.",
+      "tools": [
+        "Edit"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-6",
+      "expected": "writing",
+      "prompt": "Document the new login flow for customer support.",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "outside",
+      "ledger": "coding",
+      "ledgerPrompt": "coding",
+      "codeburn": "coding",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "writing-7",
+      "expected": "writing",
+      "prompt": "Translate the welcome message into Portuguese.",
+      "tools": [],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "writing-8",
+      "expected": "writing",
+      "prompt": "Write a short abstract for this talk.",
+      "tools": [],
+      "burner": "writing",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "coding",
+      "codeburn": "coding",
+      "codeburnPrompt": "coding"
+    },
+    {
+      "id": "analysis-1",
+      "expected": "analysis",
+      "prompt": "Compute median order value by region for this quarter.",
+      "tools": [
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-2",
+      "expected": "analysis",
+      "prompt": "Which campaign had the lowest cost per signup?",
+      "tools": [
+        "Read"
+      ],
+      "burner": "research",
+      "burnerPrompt": "research",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-3",
+      "expected": "analysis",
+      "prompt": "Chart the weekly change in active accounts.",
+      "tools": [
+        "Read",
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-4",
+      "expected": "analysis",
+      "prompt": "Measure the spread of these response times.",
+      "tools": [
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-5",
+      "expected": "analysis",
+      "prompt": "Compare retention between the two cohorts.",
+      "tools": [
+        "Read",
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "analysis-6",
+      "expected": "analysis",
+      "prompt": "Calculate how many rows are older than 90 days.",
+      "tools": [
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-7",
+      "expected": "analysis",
+      "prompt": "Summarize the distribution of ticket sizes by channel.",
+      "tools": [
+        "Bash"
+      ],
+      "burner": "analysis",
+      "burnerPrompt": "writing",
+      "dashboard": "research",
+      "ledger": "coding",
+      "ledgerPrompt": "outside",
+      "codeburn": "coding",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "analysis-8",
+      "expected": "analysis",
+      "prompt": "Estimate the confidence interval for this survey result.",
+      "tools": [],
+      "burner": "analysis",
+      "burnerPrompt": "analysis",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "review-1",
+      "expected": "review",
+      "prompt": "Read the proposed patch and flag anything that breaks compatibility.",
+      "tools": [
+        "Grep",
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "review-2",
+      "expected": "review",
+      "prompt": "Check this draft spec against the acceptance criteria.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "review-3",
+      "expected": "review",
+      "prompt": "Assess the accessibility of this dialog before we merge.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "review-4",
+      "expected": "review",
+      "prompt": "Critique the onboarding proposal and flag what is missing.",
+      "tools": [],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "review-5",
+      "expected": "review",
+      "prompt": "Identify risky assumptions in this data migration.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "untagged",
+      "burnerPrompt": "planning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "review-6",
+      "expected": "review",
+      "prompt": "Give the new backup script a code review.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "review-7",
+      "expected": "review",
+      "prompt": "Look through the changes for inconsistent error handling.",
+      "tools": [
+        "Grep",
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "debugging",
+      "dashboard": "debugging",
+      "ledger": "debugging",
+      "ledgerPrompt": "debugging",
+      "codeburn": "debugging",
+      "codeburnPrompt": "debugging"
+    },
+    {
+      "id": "review-8",
+      "expected": "review",
+      "prompt": "Does this implementation comply with the design guidelines?",
+      "tools": [
+        "Read"
+      ],
+      "burner": "review",
+      "burnerPrompt": "review",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "planning",
+      "codeburn": "research",
+      "codeburnPrompt": "planning"
+    },
+    {
+      "id": "learning-1",
+      "expected": "learning",
+      "prompt": "Why do HTTP caches use validators?",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "outside",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "learning-2",
+      "expected": "learning",
+      "prompt": "Explain the difference between a mutex and a semaphore.",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "learning-3",
+      "expected": "learning",
+      "prompt": "Show me why this recursion terminates.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "learning-4",
+      "expected": "learning",
+      "prompt": "Teach me to read a basic flame graph.",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "learning-5",
+      "expected": "learning",
+      "prompt": "What happens inside a binary search?",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "learning-6",
+      "expected": "learning",
+      "prompt": "Walk me through the example of a closure in this file.",
+      "tools": [
+        "Read"
+      ],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "outside",
+      "codeburn": "research",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "learning-7",
+      "expected": "learning",
+      "prompt": "What is eventual consistency in plain language?",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "learning-8",
+      "expected": "learning",
+      "prompt": "Help me understand why negative zero exists.",
+      "tools": [],
+      "burner": "learning",
+      "burnerPrompt": "learning",
+      "dashboard": "research",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "abstain-1",
+      "expected": "untagged",
+      "prompt": "okay thanks",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-2",
+      "expected": "untagged",
+      "prompt": "yes that one",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-3",
+      "expected": "untagged",
+      "prompt": "proceed when ready",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-4",
+      "expected": "untagged",
+      "prompt": "leave it for now",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-5",
+      "expected": "untagged",
+      "prompt": "show me the other one",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "outside",
+      "ledger": "research",
+      "ledgerPrompt": "research",
+      "codeburn": "research",
+      "codeburnPrompt": "research"
+    },
+    {
+      "id": "abstain-6",
+      "expected": "untagged",
+      "prompt": "still here",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-7",
+      "expected": "untagged",
+      "prompt": "good call",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-8",
+      "expected": "untagged",
+      "prompt": "anything left?",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-9",
+      "expected": "untagged",
+      "prompt": "sure go ahead",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-10",
+      "expected": "untagged",
+      "prompt": "same as before",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-11",
+      "expected": "untagged",
+      "prompt": "I will take it from here",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    },
+    {
+      "id": "abstain-12",
+      "expected": "untagged",
+      "prompt": "got it",
+      "tools": [],
+      "burner": "untagged",
+      "burnerPrompt": "untagged",
+      "dashboard": "research",
+      "ledger": "outside",
+      "ledgerPrompt": "outside",
+      "codeburn": "outside",
+      "codeburnPrompt": "outside"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "session-coding-1",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-1",
+          "expected": "coding",
+          "prompt": "Allow readers to save an article for later.",
+          "tools": [
+            "Read",
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-coding-1-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-coding-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-coding-2",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-2",
+          "expected": "coding",
+          "prompt": "Split the permissions module into smaller pieces.",
+          "tools": [
+            "Read",
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-coding-2-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-coding-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-coding-3",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-3",
+          "expected": "coding",
+          "prompt": "Render a skeleton while customer records load.",
+          "tools": [
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-coding-3-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-coding-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-coding-4",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-4",
+          "expected": "coding",
+          "prompt": "Switch the jobs service over to the updated Redis client.",
+          "tools": [
+            "Read",
+            "Edit",
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-coding-4-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-coding-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "coding",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-coding-5",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-5",
+          "expected": "coding",
+          "prompt": "Give the command a dry run flag.",
+          "tools": [
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-coding-5-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-coding-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "coding",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-coding-6",
+      "expected": "coding",
+      "turns": [
+        {
+          "id": "coding-6",
+          "expected": "coding",
+          "prompt": "Write a function that deduplicates rows by email.",
+          "tools": []
+        },
+        {
+          "id": "session-coding-6-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-coding-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-debugging-1",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-1",
+          "expected": "debugging",
+          "prompt": "The countdown resets when I change tabs. Figure out why.",
+          "tools": [
+            "Read",
+            "Grep"
+          ]
+        },
+        {
+          "id": "session-debugging-1-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-debugging-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-debugging-2",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-2",
+          "expected": "debugging",
+          "prompt": "Checkout works locally but returns 502 in staging.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-2-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-debugging-3",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-3",
+          "expected": "debugging",
+          "prompt": "Why am I getting a null pointer on the second request?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-3-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-debugging-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-debugging-4",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-4",
+          "expected": "debugging",
+          "prompt": "Resolve the crash when a filename ends in a space.",
+          "tools": [
+            "Read",
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-debugging-4-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "untagged",
+      "codeburnFirst": "debugging",
+      "ledger": "untagged",
+      "ledgerFirst": "debugging",
+      "dashboard": "research",
+      "dashboardFirst": "debugging"
+    },
+    {
+      "id": "session-debugging-5",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-5",
+          "expected": "debugging",
+          "prompt": "Uploaded thumbnails are blank since yesterday’s release.",
+          "tools": [
+            "Bash",
+            "Read",
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-debugging-5-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-debugging-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-debugging-6",
+      "expected": "debugging",
+      "turns": [
+        {
+          "id": "debugging-6",
+          "expected": "debugging",
+          "prompt": "The scheduled job ran twice. Identify the cause.",
+          "tools": [
+            "Grep",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-6-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-debugging-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "debugging",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-research-1",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-1",
+          "expected": "research",
+          "prompt": "Which handler first sees the cookie after the request arrives?",
+          "tools": [
+            "Grep",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-research-1-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-research-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-research-2",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-2",
+          "expected": "research",
+          "prompt": "Look up whether the SDK still supports Python 3.10.",
+          "tools": [
+            "WebSearch",
+            "WebFetch"
+          ]
+        },
+        {
+          "id": "session-research-2-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-research-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "research",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-research-3",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-3",
+          "expected": "research",
+          "prompt": "Trace where the desktop app stores its bookmarks.",
+          "tools": [
+            "Read",
+            "Grep"
+          ]
+        },
+        {
+          "id": "session-research-3-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-research-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "research",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-research-4",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-4",
+          "expected": "research",
+          "prompt": "Gather alternatives to our current PDF renderer.",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-research-4-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-research-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "research",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-research-5",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-5",
+          "expected": "research",
+          "prompt": "Does the vendor offer a sandbox environment?",
+          "tools": [
+            "WebFetch"
+          ]
+        },
+        {
+          "id": "session-research-5-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-research-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "research",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "outside",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-research-6",
+      "expected": "research",
+      "turns": [
+        {
+          "id": "research-6",
+          "expected": "research",
+          "prompt": "Inventory every caller of the retry wrapper.",
+          "tools": [
+            "Grep"
+          ]
+        },
+        {
+          "id": "session-research-6-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-research-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-1",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-1",
+          "expected": "planning",
+          "prompt": "Lay out a gradual path to deprecate our mobile endpoint.",
+          "tools": [
+            "TodoWrite"
+          ]
+        },
+        {
+          "id": "session-planning-1-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-planning-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "untagged",
+      "codeburnFirst": "planning",
+      "ledger": "untagged",
+      "ledgerFirst": "planning",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-2",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-2",
+          "expected": "planning",
+          "prompt": "Before editing, decide which part of the migration should go first.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-planning-2-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-planning-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "planning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-3",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-3",
+          "expected": "planning",
+          "prompt": "How should we sequence the work for offline sync?",
+          "tools": []
+        },
+        {
+          "id": "session-planning-3-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-planning-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "planning",
+      "codeburn": "untagged",
+      "codeburnFirst": "planning",
+      "ledger": "untagged",
+      "ledgerFirst": "planning",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-4",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-4",
+          "expected": "planning",
+          "prompt": "Estimate the effort and dependencies for supporting passkeys.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-planning-4-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-planning-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "planning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-5",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-5",
+          "expected": "planning",
+          "prompt": "Propose a rollout with an explicit rollback step.",
+          "tools": [
+            "TodoWrite"
+          ]
+        },
+        {
+          "id": "session-planning-5-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-planning-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "planning",
+      "codeburn": "untagged",
+      "codeburnFirst": "planning",
+      "ledger": "untagged",
+      "ledgerFirst": "planning",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-planning-6",
+      "expected": "planning",
+      "turns": [
+        {
+          "id": "planning-6",
+          "expected": "planning",
+          "prompt": "Brainstorm approaches to replacing the dashboard layout.",
+          "tools": []
+        },
+        {
+          "id": "session-planning-6-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-planning-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "planning",
+      "codeburn": "untagged",
+      "codeburnFirst": "planning",
+      "ledger": "untagged",
+      "ledgerFirst": "planning",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-1",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-1",
+          "expected": "writing",
+          "prompt": "Prepare customer-facing release notes for the export changes.",
+          "tools": [
+            "Read",
+            "Write"
+          ]
+        },
+        {
+          "id": "session-writing-1-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-writing-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-2",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-2",
+          "expected": "writing",
+          "prompt": "Make this apology sound less formal.",
+          "tools": []
+        },
+        {
+          "id": "session-writing-2-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-writing-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "outside",
+      "codeburnFirst": "outside",
+      "ledger": "outside",
+      "ledgerFirst": "outside",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-3",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-3",
+          "expected": "writing",
+          "prompt": "Draft the page that explains our refund policy.",
+          "tools": [
+            "Write"
+          ]
+        },
+        {
+          "id": "session-writing-3-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-writing-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-4",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-4",
+          "expected": "writing",
+          "prompt": "Turn these meeting notes into a memo for leadership.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-writing-4-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-writing-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-5",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-5",
+          "expected": "writing",
+          "prompt": "Tighten the paragraph about retention.",
+          "tools": [
+            "Edit"
+          ]
+        },
+        {
+          "id": "session-writing-5-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-writing-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-writing-6",
+      "expected": "writing",
+      "turns": [
+        {
+          "id": "writing-6",
+          "expected": "writing",
+          "prompt": "Document the new login flow for customer support.",
+          "tools": [
+            "Read",
+            "Write"
+          ]
+        },
+        {
+          "id": "session-writing-6-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-writing-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "writing",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-analysis-1",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-1",
+          "expected": "analysis",
+          "prompt": "Compute median order value by region for this quarter.",
+          "tools": [
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-analysis-1-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-analysis-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "analysis",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-analysis-2",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-2",
+          "expected": "analysis",
+          "prompt": "Which campaign had the lowest cost per signup?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-analysis-2-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-analysis-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-analysis-3",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-3",
+          "expected": "analysis",
+          "prompt": "Chart the weekly change in active accounts.",
+          "tools": [
+            "Read",
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-analysis-3-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-analysis-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "analysis",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-analysis-4",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-4",
+          "expected": "analysis",
+          "prompt": "Measure the spread of these response times.",
+          "tools": [
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-analysis-4-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-analysis-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "analysis",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-analysis-5",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-5",
+          "expected": "analysis",
+          "prompt": "Compare retention between the two cohorts.",
+          "tools": [
+            "Read",
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-analysis-5-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-analysis-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "analysis",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-analysis-6",
+      "expected": "analysis",
+      "turns": [
+        {
+          "id": "analysis-6",
+          "expected": "analysis",
+          "prompt": "Calculate how many rows are older than 90 days.",
+          "tools": [
+            "Bash"
+          ]
+        },
+        {
+          "id": "session-analysis-6-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-analysis-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "analysis",
+      "codeburn": "untagged",
+      "codeburnFirst": "coding",
+      "ledger": "untagged",
+      "ledgerFirst": "coding",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-review-1",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-1",
+          "expected": "review",
+          "prompt": "Read the proposed patch and flag anything that breaks compatibility.",
+          "tools": [
+            "Grep",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-1-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-review-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "review",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-review-2",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-2",
+          "expected": "review",
+          "prompt": "Check this draft spec against the acceptance criteria.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-2-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "review",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-review-3",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-3",
+          "expected": "review",
+          "prompt": "Assess the accessibility of this dialog before we merge.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-3-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-review-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "review",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-review-4",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-4",
+          "expected": "review",
+          "prompt": "Critique the onboarding proposal and flag what is missing.",
+          "tools": []
+        },
+        {
+          "id": "session-review-4-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "review",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-review-5",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-5",
+          "expected": "review",
+          "prompt": "Identify risky assumptions in this data migration.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-5-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-review-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "untagged",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-review-6",
+      "expected": "review",
+      "turns": [
+        {
+          "id": "review-6",
+          "expected": "review",
+          "prompt": "Give the new backup script a code review.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-6-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-review-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "review",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-learning-1",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-1",
+          "expected": "learning",
+          "prompt": "Why do HTTP caches use validators?",
+          "tools": []
+        },
+        {
+          "id": "session-learning-1-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-learning-1-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "outside",
+      "codeburnFirst": "outside",
+      "ledger": "outside",
+      "ledgerFirst": "outside",
+      "dashboard": "outside",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-learning-2",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-2",
+          "expected": "learning",
+          "prompt": "Explain the difference between a mutex and a semaphore.",
+          "tools": []
+        },
+        {
+          "id": "session-learning-2-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-learning-2-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-learning-3",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-3",
+          "expected": "learning",
+          "prompt": "Show me why this recursion terminates.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-learning-3-2",
+          "prompt": "Before we finish, what is the latest stable release?",
+          "tools": [
+            "WebSearch"
+          ]
+        },
+        {
+          "id": "session-learning-3-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "outside",
+      "dashboardFirst": "outside"
+    },
+    {
+      "id": "session-learning-4",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-4",
+          "expected": "learning",
+          "prompt": "Teach me to read a basic flame graph.",
+          "tools": []
+        },
+        {
+          "id": "session-learning-4-2",
+          "prompt": "Can you give feedback on the checklist too?",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-learning-4-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "outside",
+      "codeburnFirst": "outside",
+      "ledger": "outside",
+      "ledgerFirst": "outside",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-learning-5",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-5",
+          "expected": "learning",
+          "prompt": "What happens inside a binary search?",
+          "tools": []
+        },
+        {
+          "id": "session-learning-5-2",
+          "prompt": "Explain the terminology in the warning.",
+          "tools": []
+        },
+        {
+          "id": "session-learning-5-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    },
+    {
+      "id": "session-learning-6",
+      "expected": "learning",
+      "turns": [
+        {
+          "id": "learning-6",
+          "expected": "learning",
+          "prompt": "Walk me through the example of a closure in this file.",
+          "tools": [
+            "Read"
+          ]
+        },
+        {
+          "id": "session-learning-6-2",
+          "prompt": "Review the command output for anything unusual.",
+          "tools": [
+            "Bash",
+            "Read"
+          ]
+        },
+        {
+          "id": "session-learning-6-3",
+          "prompt": "Thanks, go ahead with the original request.",
+          "tools": []
+        }
+      ],
+      "burner": "learning",
+      "codeburn": "research",
+      "codeburnFirst": "research",
+      "ledger": "research",
+      "ledgerFirst": "research",
+      "dashboard": "research",
+      "dashboardFirst": "research"
+    }
+  ]
+}

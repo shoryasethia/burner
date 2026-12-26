@@ -1,8 +1,6 @@
 import { DEFAULT_CATEGORIES, UNTAGGED } from './config.js';
 
 const CAT_IDS = [...DEFAULT_CATEGORIES.map((c) => c.id), UNTAGGED.id];
-export const PAPER_CATEGORY_COLORS = Object.fromEntries(DEFAULT_CATEGORIES.map((c) => [c.id, c.color.toLowerCase()]));
-const PAPER_DEFAULT = PAPER_CATEGORY_COLORS;
 
 // Per-theme category hues tuned for contrast on each background.
 const PALETTES = {
@@ -99,19 +97,16 @@ export function themeCss() {
 export function categoryOverrideCss(categories) {
   const lines = [];
   for (const c of categories) {
-    const paper = PAPER_DEFAULT[c.id];
-    if (!paper || String(c.color).toLowerCase() === paper) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(c.id) || !/^#[0-9a-f]{6}$/i.test(c.color)) continue;
     lines.push(`--cat-${c.id}:${c.color}`);
   }
   if (!lines.length) return '';
-  return `:root{${lines.join(';')}}`;
+  return `:root[data-theme]{${lines.join(';')}}`;
 }
 
 export function resolveCategoryColor(theme, categoryId, storedColor) {
-  const paper = PAPER_DEFAULT[categoryId];
-  const stored = String(storedColor ?? '').toLowerCase();
-  if (paper && stored && stored !== paper) return storedColor;
-  return PALETTES[theme]?.[categoryId] ?? storedColor ?? '#888';
+  if (/^#[0-9a-f]{6}$/i.test(storedColor)) return storedColor;
+  return PALETTES[theme]?.[categoryId] ?? '#888';
 }
 
 export function categoryColorsForTheme(theme, categories) {

@@ -1,7 +1,7 @@
 {
   "name": "burner-cc",
-  "version": "0.3.6",
-  "description": "What your Claude Code sessions cost, and what they were for — itemized receipts, projects, intent tagging.",
+  "version": "0.4.0",
+  "description": "Usage receipts, projects, and intent tagging for Claude Code and Codex sessions.",
   "type": "module",
   "bin": {
     "burner": "bin/burner.js",
@@ -15,11 +15,16 @@
   ],
   "scripts": {
     "test": "node --test",
+    "train-intent": "node scripts/train-intent.mjs",
+    "benchmark": "node benchmark/run.mjs",
+    "build:eval": "node eval/run.mjs && node eval/render.mjs docs/index.html",
     "train-prior": "node scripts/train-prior.mjs",
     "train-prior:offline": "node scripts/train-prior.mjs --offline"
   },
   "keywords": [
     "claude-code",
+    "codex",
+    "openai",
     "claude",
     "anthropic",
     "cost",

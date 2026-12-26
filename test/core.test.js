@@ -126,13 +126,14 @@ test('directories map to projects by longest prefix; others are implicit', () =>
   assert.equal(resolveProject('C:\\code\\mono-old', cfg).name, 'mono-old');
 });
 
-test('category comes from tag, then project default, else untagged — no tool-count guessing', () => {
+test('tags and project defaults take precedence over automatic matches, and tools alone do not match', () => {
   const cfg = defaultConfig();
   const digest = { prompts: ['add dark mode'], tools: [['Edit(.tsx)', 40]] };
   assert.equal(resolveCategory({ tag: { category: 'debugging', source: 'skill' }, project: { categories: [] }, cfg, digest }).category, 'debugging');
   assert.equal(resolveCategory({ project: { categories: [], defaultCategory: 'writing' }, cfg, digest }).category, 'writing');
   assert.equal(resolveCategory({ project: { categories: ['research'] }, cfg, digest }).category, 'research');
-  const none = resolveCategory({ project: { categories: [] }, cfg, digest });
+  assert.equal(resolveCategory({ project: { categories: [] }, cfg, digest }).category, 'coding');
+  const none = resolveCategory({ project: { categories: [] }, cfg, digest: { ...digest, prompts: [] } });
   assert.equal(none.category, 'untagged');
   assert.equal(none.source, 'none');
 });

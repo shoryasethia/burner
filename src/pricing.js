@@ -6,6 +6,7 @@ import { FILES, readJson, writeJson, loadPricingOverrides } from './config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fallbackFile = path.join(__dirname, 'pricing-fallback.json');
+const bundledModels = JSON.parse(readFileSync(fallbackFile, 'utf8')).models;
 
 export const SOURCE_URL = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
 const TTL_MS = 24 * 60 * 60 * 1000;
@@ -42,7 +43,7 @@ export function normalizeModelId(raw) {
   s = s.replace(/\[[^\]]*\]$/, '');
   s = s.replace(/^(us|eu|apac|global|au|jp)\./, '').replace(/^anthropic\./, '');
   s = s.replace(/-v\d+(:\d+)?$/, '').replace(/:\d+$/, '');
-  s = s.replace(/@[a-z0-9-]+$/, '').replace(/-\d{8}$/, '').replace(/-latest$/, '');
+  s = s.replace(/@[a-z0-9-]+$/, '').replace(/-(?:\d{8}|\d{4}-\d{2}-\d{2})$/, '').replace(/-latest$/, '');
   return s;
 }
 
@@ -155,14 +156,17 @@ function findOverride(rawModel, overrides) {
 //   fidelity: override | measured | approximate-alias | unpriced
 //   unpriced → rates are all zero; `suggested` carries the public list price
 //   when one exists so the Pricing page can offer it.
-export function lookupPricing(rawModel, table) {
+export function lookupPricing(rawModel, table, codexOpenAI) {
   if (!rawModel) return { fidelity: 'unpriced', rates: cleanRates(null), suggested: null };
   const models = table.models ?? {};
   const override = findOverride(rawModel, table.overrides);
   const n = normalizeModelId(rawModel);
-  const claude = isClaudeModel(rawModel);
+  const claude = codexOpenAI === undefined && isClaudeModel(rawModel);
 
   let publicRates = models[n] ?? models[rawModel] ?? null;
+  if (codexOpenAI && publicRates?.provider !== 'openai') {
+    publicRates = bundledModels[n]?.provider === 'openai' ? bundledModels[n] : null;
+  }
   let fidelity = 'measured';
   if (!publicRates && claude) {
     const family = ALIAS_FAMILIES.find((f) => n === f || n.startsWith(f + '-') || n === `claude-${f}`);
@@ -174,7 +178,7 @@ export function lookupPricing(rawModel, table) {
   }
 
   if (override) return { fidelity: 'override', rates: cleanRates(override), suggested: publicRates ? cleanRates(publicRates) : null };
-  if (publicRates && claude) {
+  if (publicRates && (claude || codexOpenAI)) {
     return { fidelity, rates: cleanRates(publicRates), suggested: null };
   }
   // Non-Claude model behind the Claude Code harness (gateway, on-prem, local):

@@ -9,7 +9,10 @@ import { loadConfig, resolveProject, UNTAGGED } from './config.js';
 import { loadTags, segmentTurns, loadAssignments, resolveSessionProject } from './tags.js';
 import { resolveCategory, buildDigest, loadLearned } from './classifier.js';
 import { ccReportedCost, hasCostState, priceFromCostState } from './billing.js';
+import { statSync } from 'node:fs';
+import { setImmediate as yieldToServer } from 'node:timers/promises';
 import { applyActuals } from './calibrate.js';
+import { buildCategoryModel, buildFeedback } from './category-model.js';
 
 const zeroTokens = () => ({ input: 0, output: 0, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 0 });
 const zeroCost = () => ({ input: 0, output: 0, cacheWrite: 0, cacheRead: 0, total: 0 });
@@ -31,7 +34,7 @@ export function tokenTotal(t) {
   return t.input + t.output + (t.cacheWrite ?? t.cacheWrite5m + t.cacheWrite1h) + t.cacheRead;
 }
 
-function priceTurns(turns, table) {
+function priceTurns(turns, table, codexOpenAI) {
   const byModel = new Map();
   for (const t of turns) {
     if (!byModel.has(t.model)) byModel.set(t.model, { rawModel: t.model, tokens: zeroTokens(), turnCount: 0, unreported: 0 });
@@ -44,7 +47,7 @@ function priceTurns(turns, table) {
   const tokens = zeroTokens();
   const cost = zeroCost();
   for (const b of byModel.values()) {
-    const priced = lookupPricing(b.rawModel, table);
+    const priced = lookupPricing(b.rawModel, table, codexOpenAI);
     const c = costFor(b.tokens, priced.rates);
     models.push({ rawModel: b.rawModel, fidelity: priced.fidelity, turnCount: b.turnCount, unreported: b.unreported, tokens: b.tokens, cost: c, unpriced: priced.fidelity === 'unpriced' });
     addTokens(tokens, b.tokens);
@@ -56,7 +59,7 @@ function priceTurns(turns, table) {
 
 // Spend per calendar day (UTC, like the session date): a session that ran for
 // weeks should not show up as one lump on the day it started.
-function dailySpend(turns, table) {
+function dailySpend(turns, table, codexOpenAI) {
   const byDay = new Map();
   for (const t of turns) {
     if (!t.timestamp) continue;
@@ -65,7 +68,7 @@ function dailySpend(turns, table) {
     byDay.get(day).push(t);
   }
   return [...byDay.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([date, ts]) => {
-    const p = priceTurns(ts, table);
+    const p = priceTurns(ts, table, codexOpenAI);
     return { date, turns: ts.length, cost: p.cost.total, tokens: tokenTotal(p.tokens) };
   });
 }
@@ -91,8 +94,23 @@ export async function analyzeSessions(opts = {}) {
   const table = opts.table ?? (await loadPricingTable({ offline: opts.offline }));
   const tags = loadTags();
   const assignments = loadAssignments();
-  const learned = loadLearned();
-  const discovered = discoverSessions(opts.claudeHome);
+  const learned = loadLearned(cfg.categories);
+  const definitions = buildCategoryModel(cfg.categories);
+  const feedback = buildFeedback(tags, cfg.categories);
+  const discovered = discoverSessions(opts.claudeHome, opts.codexHome, { skipTitles: true });
+  const activeFiles = new Set();
+  const classificationContext = JSON.stringify([cfg.categories, cfg.tagging, learned, tags]);
+  const parse = (file, agent) => {
+    if (!opts.transcripts) return parseTranscript(file, agent);
+    activeFiles.add(file);
+    const stat = statSync(file, { throwIfNoEntry: false });
+    const key = stat && [stat.mtimeMs, stat.ctimeMs, stat.size, agent].join('|');
+    const cached = opts.transcripts.get(file);
+    if (key && cached?.key === key) return cached.parsed;
+    const parsed = parseTranscript(file, agent);
+    if (key) opts.transcripts.set(file, { ...cached, key, parsed });
+    return parsed;
+  };
 
   // Oldest first: a continued session re-logs requests from its parent;
   // they're billed to the session that made them.
@@ -100,8 +118,15 @@ export async function analyzeSessions(opts = {}) {
   const pending = [];
 
   for (const session of [...discovered].reverse()) {
-    const main = parseTranscript(session.mainFile);
-    const subs = session.subagentFiles.map(({ file, meta }) => ({ file, meta, parsed: parseTranscript(file) }));
+    if (opts.transcripts) await yieldToServer();
+    const main = parse(session.mainFile, session.agent);
+    if (session.agent !== 'codex') {
+      session.customTitle = main.customTitle ?? null;
+      session.slug = main.slug ?? null;
+      session.title = session.customTitle || session.slug;
+    }
+    const codexOpenAI = main.publicPricing;
+    const subs = session.subagentFiles.map(({ file, meta }) => ({ file, meta, parsed: parse(file) }));
     const fresh = (turns) => turns.filter((t) => {
       if (seenRequests.has(t.requestId)) return false;
       seenRequests.add(t.requestId);
@@ -119,18 +144,24 @@ export async function analyzeSessions(opts = {}) {
     const digest = buildDigest(main, { title: session.title, projectName: project.name });
     const fromState = priceFromCostState(main.reported, table);
     const billingSource = fromState ? 'cost-state' : 'calculated';
-    const priced = fromState ?? priceTurns(turns, table);
+    const priced = fromState ?? priceTurns(turns, table, codexOpenAI);
     const { models, tokens, cost } = priced;
-    const mainModels = fromState ? models : priceTurns(mainTurns, table).models;
+    const mainModels = fromState ? models : priceTurns(mainTurns, table, codexOpenAI).models;
     const tag = tags[session.sessionId];
 
-    let { category, source, confidence } = resolveCategory({ tag, project, cfg, digest, learned });
+    const key = JSON.stringify([project, digest]);
+    const cached = opts.classifications?.get(session.sessionId);
+    const classification = cached?.context === classificationContext && cached.key === key
+      ? cached.value
+      : resolveCategory({ tag, project, cfg, digest, learned, definitions, feedback, sessionId: session.sessionId });
+    opts.classifications?.set(session.sessionId, { context: classificationContext, key, value: classification });
+    let { category, source, confidence } = classification;
     let split = null;
     const groups = segmentTurns(turns, tag?.segments);
     if (groups && groups.length > 1) {
       const byCat = new Map();
       for (const g of groups) {
-        const p = priceTurns(g.turns, table);
+        const p = priceTurns(g.turns, table, codexOpenAI);
         const row = byCat.get(g.category) ?? { category: g.category, tokens: 0, cost: 0, turns: 0 };
         row.tokens += tokenTotal(p.tokens);
         row.cost += p.cost.total;
@@ -146,8 +177,10 @@ export async function analyzeSessions(opts = {}) {
     totalTokens.total = tokenTotal(totalTokens);
     const promptSide = totalTokens.input + totalTokens.cacheWrite + totalTokens.cacheRead;
 
+    const merged = mergeParsed([main, ...subs.map(s => s.parsed)]);
     const row = {
       sessionId: session.sessionId,
+      agent: session.agent ?? 'claude',
       title: session.customTitle ?? main.digest.aiTitle ?? session.slug ?? session.sessionId.slice(0, 8),
       project: project.name,
       projectImplicit: project.implicit,
@@ -165,7 +198,7 @@ export async function analyzeSessions(opts = {}) {
       promptCount: main.digest.prompts.length,
       models,
       mainModels,
-      daily: fromState ? dailySpend(mainTurns, table) : dailySpend(turns, table),
+      daily: dailySpend(fromState ? mainTurns : turns, table, codexOpenAI),
       totalTokens,
       totalCost: cost,
       billingSource,
@@ -176,9 +209,9 @@ export async function analyzeSessions(opts = {}) {
       confidence: confidence ?? null,
       categorySplit: split,
       tagReason: tag?.reason ?? null,
-      activity: activityFrom(mergeParsed([main, ...subs.map((s) => s.parsed)])),
-      attribution: priceAttribution(mergeParsed([main, ...subs.map((s) => s.parsed)]), table),
-      subagentGroups: fromState ? [] : summarizeSubagentsByType(session.subagentFiles, table),
+      activity: activityFrom(merged),
+      attribution: priceAttribution(merged, table),
+      subagentGroups: fromState ? [] : summarizeSubagentsByType(session.subagentFiles, table, parse),
       subagentRuns: subs.map(({ meta }) => ({
         type: resolveSubagentType(meta),
         description: meta?.description ?? null,
@@ -187,11 +220,18 @@ export async function analyzeSessions(opts = {}) {
       agents: agentInvocations([main, ...subs.map((s) => s.parsed)]),
       ccReportedCost: ccReportedCost(main.reported),
     };
-    pending.push({ row, digest, cwd, dirProject, project, session });
+    pending.push({ row, digest, cwd, dirProject, project, session, codexOpenAI });
   }
 
   // Billed amounts the user entered are applied to every session first, so a
   // period's factor never depends on which project/date filter is active.
+  for (const file of opts.transcripts?.keys() ?? []) {
+    if (!activeFiles.has(file)) opts.transcripts.delete(file);
+  }
+  const activeIds = new Set(pending.map(({ session }) => session.sessionId));
+  for (const id of opts.classifications?.keys() ?? []) {
+    if (!activeIds.has(id)) opts.classifications.delete(id);
+  }
   const { rows: calibrated, applied } = applyActuals(pending.map((p) => p.row), cfg.billing?.actuals);
   const results = [];
   const digests = new Map();
@@ -200,10 +240,11 @@ export async function analyzeSessions(opts = {}) {
   const projectTotals = new Map();
 
   pending.forEach((entry, i) => {
-    const { digest, cwd, dirProject, project, session } = entry;
+    const { digest, cwd, dirProject, project, session, codexOpenAI } = entry;
     const row = calibrated[i];
     if (opts.project && !row.project.toLowerCase().includes(opts.project.toLowerCase())) return;
     if (!within(session, opts)) return;
+    if (opts.agent && row.agent !== opts.agent) return;
     results.push(row);
     digests.set(session.sessionId, digest);
     const { models, totalCost: cost } = row;
@@ -214,6 +255,7 @@ export async function analyzeSessions(opts = {}) {
       e.unreported += m.unreported ?? 0;
       addTokens(e.tokens, m.tokens);
       e.cost += m.cost.total;
+      if (!Object.hasOwn(e, 'codexOpenAI') || !m.unpriced) e.codexOpenAI = codexOpenAI;
       modelIndex.set(m.rawModel, e);
     }
     if (cwd) {
@@ -231,8 +273,8 @@ export async function analyzeSessions(opts = {}) {
 
   results.sort((a, b) => b.mtime - a.mtime);
 
-  const models = [...modelIndex.values()].map((e) => {
-    const p = lookupPricing(e.rawModel, table);
+  const models = [...modelIndex.values()].map(({ codexOpenAI, ...e }) => {
+    const p = lookupPricing(e.rawModel, table, codexOpenAI);
     return { ...e, fidelity: p.fidelity, rates: p.rates, suggested: p.suggested };
   }).sort((a, b) => b.sessions - a.sessions);
 
@@ -247,7 +289,7 @@ export async function analyzeSessions(opts = {}) {
     pricing: pricingInfo(table),
     pricingSource: table.source,
     generatedAt: new Date().toISOString(),
-    unpricedModels: models.filter((m) => m.fidelity === 'unpriced').map((m) => m.rawModel),
+    unpricedModels: [...new Set(results.flatMap((s) => s.models.filter((m) => m.unpriced).map((m) => m.rawModel)))],
     digests,
   };
 }

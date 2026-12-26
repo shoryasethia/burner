@@ -8,13 +8,13 @@ import { lookupPricing, costFor, loadPricingTable } from './pricing.js';
 export const ATTRIBUTION_NOTE =
   'Call output is that API request\'s output tokens. Context added is the next request\'s fresh input and cache write — an upper bound, since it also includes the call message. These amounts are already inside the session total. MCP tool schemas cached in the prompt are not in the transcript.';
 
-function summarizeTurns(turns, table) {
+function summarizeTurns(turns, table, codexOpenAI) {
   const byModel = new Map();
 
   for (const t of turns) {
     const key = t.model;
     if (!byModel.has(key)) {
-      const priced = lookupPricing(t.model, table);
+      const priced = lookupPricing(t.model, table, codexOpenAI);
       byModel.set(key, {
         rawModel: t.model,
         fidelity: priced.fidelity,
@@ -72,12 +72,12 @@ function sumTokens(models) {
 // Groups subagent runs by their agentType (from the sidecar .meta.json),
 // each with its own real, measured cost — instead of lumping every
 // subagent run into one "SUBAGENTS" blob.
-export function summarizeSubagentsByType(subagentFiles, table) {
+export function summarizeSubagentsByType(subagentFiles, table, parse = parseTranscript) {
   const byType = new Map();
 
   for (const { file, meta } of subagentFiles) {
     const type = resolveSubagentType(meta);
-    const { turns } = parseTranscript(file);
+    const { turns } = parse(file);
     if (!byType.has(type)) byType.set(type, { agentType: type, runCount: 0, turns: [] });
     const bucket = byType.get(type);
     bucket.runCount += 1;
@@ -195,7 +195,7 @@ export function priceAttribution(parsed, table) {
 // table already resolved once via loadPricingTable() by the caller.
 // Attribution dollars are not added into totals — they are a slice of them.
 export function buildReceipt(session, table) {
-  const main = parseTranscript(session.mainFile);
+  const main = parseTranscript(session.mainFile, session.agent);
   const subagentParsed = session.subagentFiles.map(({ file }) => parseTranscript(file));
   const mainTurns = main.turns;
   const subagentTurns = subagentParsed.flatMap((p) => p.turns);
@@ -217,7 +217,7 @@ export function buildReceipt(session, table) {
     subagentGroups = [];
     totals = { tokens: fromState.tokens, cost: fromState.cost };
   } else {
-    mainModels = summarizeTurns(mainTurns, table);
+    mainModels = summarizeTurns(mainTurns, table, main.publicPricing);
     subagentGroups = summarizeSubagentsByType(session.subagentFiles, table);
     const allSubagentModels = subagentGroups.flatMap((g) => g.models);
     totals = {
@@ -234,6 +234,7 @@ export function buildReceipt(session, table) {
 
   return {
     sessionId: session.sessionId,
+    agent: session.agent ?? 'claude',
     title: session.title,
     project: session.project,
     startedAt,

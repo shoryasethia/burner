@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { readCodexTranscript } from './codex.js';
 
 // Gateways and local servers are not always tidy: counts can arrive as
 // strings or null, and some use OpenAI-style names. Anything that is not a
@@ -54,6 +55,8 @@ function userText(message) {
 function isHumanPrompt(entry, text) {
   if (entry.isMeta || entry.isCompactSummary || entry.isSidechain) return false;
   if (!text.trim()) return false;
+  // A skill invocation can inject the whole category menu as a user block.
+  if (/^(?:#\s*|\/)burner-tag(?:-|\s|$)/i.test(text.trim()) || /^Base directory for this skill: .*[/\\]burner-tag\b/i.test(text.trim())) return false;
   if (/^<(command-|local-command|system-reminder|bash-|user-memory)/.test(text.trim())) return false;
   if (text.startsWith('This session is being continued')) return false;
   return true;
@@ -86,7 +89,7 @@ function toolStep(block) {
 // Claude Code writes one API response as several lines (one per content
 // block, streamed). They share a requestId/message.id; output_tokens grows
 // until the last one, so the final line is the billed usage.
-export function parseTranscript(path) {
+export function parseTranscript(path, agent) {
   const file = String(path);
   let text;
   try {
@@ -94,7 +97,14 @@ export function parseTranscript(path) {
   } catch {
     return { turns: [], activity: EMPTY_ACTIVITY(), mcp: {}, skills: {}, web: {}, digest: emptyDigest(), reported: null };
   }
+  if (agent === 'codex') {
+    const digest = emptyDigest();
+    const usage = readCodexTranscript(text, file, digest);
+    return { ...usage, digest, activity: EMPTY_ACTIVITY(), mcp: {}, skills: {}, web: {}, reported: null };
+  }
 
+  let customTitle = null;
+  let slug = null;
   const requests = new Map();
   const latest = new Map(); // base id -> newest request carrying it
   const order = [];
@@ -114,6 +124,8 @@ export function parseTranscript(path) {
       continue;
     }
 
+    slug ||= entry.slug;
+    if (entry.type === 'custom-title' && entry.customTitle) customTitle = entry.customTitle;
     if (!digest.cwd && typeof entry.cwd === 'string') digest.cwd = entry.cwd;
     if (!digest.gitBranch && entry.gitBranch) digest.gitBranch = entry.gitBranch;
     if (entry.type === 'ai-title' && entry.aiTitle) digest.aiTitle = entry.aiTitle;
@@ -229,7 +241,7 @@ export function parseTranscript(path) {
     if (req.skill && !mcpCharged) charge((skills[req.skill] ??= newBucket()));
   });
 
-  return { turns, activity, mcp, skills, web, digest, reported };
+  return { turns, activity, mcp, skills, web, digest, reported, customTitle, slug };
 }
 
 function emptyDigest() {

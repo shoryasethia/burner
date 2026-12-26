@@ -16,7 +16,7 @@ export function periodBounds(p) {
 export function cleanActuals(list) {
   if (!Array.isArray(list)) return [];
   return list
-    .map((p) => ({ from: String(p?.from ?? ''), to: String(p?.to ?? ''), amount: Number(p?.amount) }))
+    .map((p) => ({ from: String(p?.from ?? ''), to: String(p?.to ?? ''), amount: Number(p?.amount), ...(p?.agent === 'codex' ? { agent: 'codex' } : {}) }))
     .filter((p) => DAY_RE.test(p.from) && DAY_RE.test(p.to) && Number.isFinite(p.amount) && p.amount > 0)
     .map((p) => ({ ...p, amount: Math.round(p.amount * 100) / 100 }))
     .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0));
@@ -30,12 +30,17 @@ export function validateActuals(list) {
     if (!DAY_RE.test(String(p?.from ?? '')) || !DAY_RE.test(String(p?.to ?? ''))) return 'every period needs a start and end date';
     if (Number.isNaN(Date.parse(p.from)) || Number.isNaN(Date.parse(p.to))) return `invalid date in period ${p.from} – ${p.to}`;
     if (p.from > p.to) return `period ${p.from} – ${p.to} ends before it starts`;
+    if (p.agent != null && !['claude', 'codex'].includes(p.agent)) return 'choose a billing agent';
     const n = Number(p.amount);
     if (!Number.isFinite(n) || n <= 0) return `amount for ${p.from} – ${p.to} must be greater than 0`;
   }
   const sorted = [...list].sort((a, b) => (a.from < b.from ? -1 : 1));
-  for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i].from <= sorted[i - 1].to) return `periods ${sorted[i - 1].from} – ${sorted[i - 1].to} and ${sorted[i].from} – ${sorted[i].to} overlap`;
+  const previous = new Map();
+  for (const period of sorted) {
+    const agent = period.agent ?? 'claude';
+    const last = previous.get(agent);
+    if (last && period.from <= last.to) return `periods ${last.from} – ${last.to} and ${period.from} – ${period.to} overlap`;
+    previous.set(agent, period);
   }
   return null;
 }
@@ -91,9 +96,9 @@ export function applyActuals(rows, actuals) {
   const factors = new Map();
   for (const p of periods) {
     const { start, end } = periodBounds(p);
-    const inside = rows.filter((r) => r.mtime >= start && r.mtime <= end);
+    const inside = rows.filter((r) => (r.agent ?? 'claude') === (p.agent ?? 'claude') && r.mtime >= start && r.mtime < end);
     const raw = inside.reduce((s, r) => s + r.totalCost.total, 0);
-    const info = { from: p.from, to: p.to, amount: p.amount, calculated: raw, sessions: inside.length };
+    const info = { from: p.from, to: p.to, amount: p.amount, calculated: raw, sessions: inside.length, ...(p.agent ? { agent: p.agent } : {}) };
     if (raw > 0) {
       info.factor = p.amount / raw;
       for (const r of inside) factors.set(r, info);

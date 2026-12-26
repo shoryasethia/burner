@@ -44,16 +44,6 @@ export function renderReport(data, { served = false, theme = null, range = null 
   const logoMarkUri = logoUri('logo-mark.png');
   const logoTextUri = logoUri('logo-with-text.png');
 
-  const totalSessions  = sessions.length;
-  const totalTokens    = sessions.reduce((s, r) => s + r.totalTokens.total, 0);
-  const totalCost      = sessions.reduce((s, r) => s + r.totalCost.total, 0);
-  const uniqueModels   = [...new Set(sessions.flatMap(s => s.models.map(m => m.rawModel)))];
-  const uniqueProjects = [...new Set(sessions.map(s => s.project))];
-  const promptSide     = sessions.reduce((a, r) => a + r.totalTokens.input + r.totalTokens.cacheWrite + r.totalTokens.cacheRead, 0);
-  const avgCacheHit    = promptSide ? Math.round(sessions.reduce((a, r) => a + r.totalTokens.cacheRead, 0) / promptSide * 100) : 0;
-  const outputTokens   = sessions.reduce((a, r) => a + r.totalTokens.output, 0);
-  const untaggedCount  = sessions.filter(s => s.category === 'untagged').length;
-  const unpricedModels = data.unpricedModels ?? [];
   const pricingLbl     = pricingLabel(pricingSource);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -411,6 +401,7 @@ input,select{font-family:inherit;font-size:11px;background:var(--bg);border:1px 
 .line.total .val{font-size:14px;}
 .time-bar{background:var(--bg);padding:12px 18px;box-shadow:0 3px 10px var(--shadow);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
 .time-bar span{font-size:10px;color:var(--dim);letter-spacing:.06em;}
+.time-bar label{display:flex;gap:8px;align-items:center;margin-right:8px;}
 .custom-range{display:none;gap:8px;align-items:center;font-size:11px;}
 .custom-range.show{display:flex;}
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
@@ -488,28 +479,12 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
 </div>
 <div class="page">
 
-<!-- Summary receipt -->
-<div class="card">
-  <h2>CLAUDE CODE</h2>
-  <div class="subtitle">USAGE ANALYTICS REPORT</div>
-  <div class="tagline">-- every token, every session, itemized --</div>
-  <hr class="rule" />
-  <div class="meta-row">
-    <div>GENERATED: ${shortDate(generatedAt)}<br/>PRICING: ${pricingLbl}<br/>${(data.billingApplied||[]).some(b=>b.factor!=null)?'COSTS: SCALED TO BILLED AMOUNT<br/>':''}UNTAGGED: ${untaggedCount}</div>
-    <div style="text-align:right">SESSIONS: ${totalSessions}<br/>PROJECTS: ${uniqueProjects.length}<br/>MODELS: ${uniqueModels.length}</div>
-  </div>
-  <hr class="rule" />
-  <div id="sumBreakdown"></div>
-  <div class="line"><span class="lbl i">PRICING${unpricedModels.length ? ' (' + unpricedModels.length + ' MODEL(S) AT $0)' : ''}</span><span class="val">${pricingLbl}</span></div>
-  <hr class="rule" />
-  <div class="line total"><span class="lbl">TOTAL SESSIONS</span><span class="val">${totalSessions}</span></div>
-  <hr class="rule" />
-  ${logoMarkUri ? `<img style="display:block;height:52px;width:auto;margin:14px auto 4px" src="${logoMarkUri}" alt="Burner" />` : ''}
-  <div class="fn" style="letter-spacing:.15em;text-align:center;width:100%">~ B U R N E R ~</div>
-</div>
-
-<!-- Time filter -->
 <div class="time-bar">
+  <label><span>AGENT</span><select id="agentFilter">
+    <option value="all">All agents</option>
+    <option value="claude">Claude Code</option>
+    <option value="codex">Codex</option>
+  </select></label>
   <span>RANGE:</span>
   <button class="tbtn active" data-r="all">ALL TIME</button>
   <button class="tbtn" data-r="7">7 DAYS</button>
@@ -520,6 +495,26 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
     FROM <input type="date" id="fromDate" /> TO <input type="date" id="toDate" />
     <button id="applyCustom">APPLY</button>
   </div>
+</div>
+
+<!-- Summary receipt -->
+<div class="card">
+  <h2>SESSION USAGE</h2>
+  <div class="subtitle">USAGE ANALYTICS REPORT</div>
+  <div class="tagline">-- every token, every session, itemized --</div>
+  <hr class="rule" />
+  <div class="meta-row">
+    <div>GENERATED: ${shortDate(generatedAt)}<br/>PRICING: ${pricingLbl}<br/><span id="billedNote" hidden>COSTS: SCALED TO BILLED AMOUNT<br/></span>UNTAGGED: <span id="untaggedCount"></span></div>
+    <div style="text-align:right">SESSIONS: <span id="sessionCount"></span><br/>PROJECTS: <span id="projectCount"></span><br/>MODELS: <span id="modelCount"></span></div>
+  </div>
+  <hr class="rule" />
+  <div id="sumBreakdown"></div>
+  <div class="line"><span class="lbl i" id="pricingSummary">PRICING</span><span class="val">${pricingLbl}</span></div>
+  <hr class="rule" />
+  <div class="line total"><span class="lbl">TOTAL SESSIONS</span><span class="val" id="totalSessionCount"></span></div>
+  <hr class="rule" />
+  ${logoMarkUri ? `<img style="display:block;height:52px;width:auto;margin:14px auto 4px" src="${logoMarkUri}" alt="Burner" />` : ''}
+  <div class="fn" style="letter-spacing:.15em;text-align:center;width:100%">~ B U R N E R ~</div>
 </div>
 
 <!-- Charts -->
@@ -544,7 +539,7 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
 
 <!-- Sessions -->
 <div class="sessions-card">
-  <h3>ALL SESSIONS</h3>
+  <h3>SESSIONS</h3>
   <div class="filter-row">
     <label>SEARCH <input type="text" id="search" placeholder="title / project…" style="width:170px" /></label>
     <label>CATEGORY <select id="catFilter"><option value="">ALL</option>${categories.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></label>
@@ -601,13 +596,13 @@ ${logoTextUri ? `<img class="page-brand" src="${logoTextUri}" alt="Burner" />` :
     <h3>Tokens</h3>
     <p>Claude Code logs one API response as several transcript lines (one per streamed content block) with growing <code>output_tokens</code>. Burner keeps only the final line per request ID, and drops requests a continued session re-logs from its parent. Totals include all four billed buckets: fresh input, cache write, cache read, output. Subagent transcripts are billed to their parent session.</p>
     <h3>Categories</h3>
-    <p>A session's category comes from, in order: a tag (<code>/burner-tag</code>, the report UI, SessionEnd auto-tag, or CLI), its project's default category, then the <strong>learned model</strong> if trained and confident (≥60%). Otherwise it stays <em>untagged</em>.</p>
-    <p><strong>Learned model</strong> — optional on-device classifier (multinomial naive Bayes) trained on your tagged sessions; guesses only when nothing else applied. <strong>/burner-tag skill</strong> — global skill under <code>~/.claude/skills/burner-tag</code>; run <code>burner install</code> (Settings → Tagging has copy blocks). <strong>Session end</strong> — with a model id on Settings, a SessionEnd hook asks that Anthropic model what the session was for; without a model id, the main agent tags via the skill before wrapping up.</p>
+    <p>Saved tags and project defaults take priority. Burner combines a local intent model with category descriptions, tool activity and similar past corrections. Sessions with insufficient evidence stay untagged.</p>
+    <p>Hover over a category to see whether Burner assigned it automatically. Change it in the session list or receipt to save a correction. Edit category descriptions in Settings → Categories to improve matches across both agents.</p>
     <p>When a session has a <code>cost-state</code> line (written at exit), Burner uses Claude Code's <code>totalCostUSD</code> and per-model <code>costUSD</code> for totals — that includes subagents and background requests missing from the visible transcript. Without it, totals are calculated from transcript tokens and public LiteLLM prices (like ccusage <code>--mode calculate</code>).</p>
     <h3>Projects</h3>
-    <p>A project groups one or more directories. Every session is matched by the directory Claude Code ran in (longest match wins). Directories not in any project show up under their folder name.</p>
+    <p>A project groups one or more directories. Every session is matched by its working directory (longest match wins). Directories without a configured project show up under their folder name.</p>
     <h3>Pricing</h3>
-    <p>Claude models are priced from LiteLLM's public price list (refreshed daily, bundled snapshot when offline). Any other model — gateways, on-prem, local — is $0 until you set a price on Settings → Pricing.</p>
+    <p>Burner uses public model prices for Claude and for Codex sessions with the OpenAI provider. Codex costs estimate standard API usage. Subscription charges are separate. Set custom rates in Settings → Pricing.</p>
     <hr class="rule" />
     <div class="fn">files live in ~/.burner · not official billing</div>
   </div>
@@ -632,12 +627,27 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function catOf(s){return s.category;}
 function catLabel(id){return CL[id]||id;}
-function receiptUrl(id){return SERVED?'/receipt/'+id:'receipt-'+id.slice(0,8)+'.html';}
+function receiptUrl(id,agent){return SERVED?'/receipt/'+id:'receipt-'+(agent==='codex'?id:id.slice(0,8))+'.html';}
 
 function inRange(s){
   if(activeRange==='all') return true;
-  if(activeRange==='custom') return (!customFrom||s.mtime>=customFrom)&&(!customTo||s.mtime<=customTo+86400000);
+  if(activeRange==='custom') return (customFrom===null||s.mtime>=customFrom)&&(customTo===null||s.mtime<customTo+86400000);
   return s.mtime>=Date.now()-Number(activeRange)*86400000;
+}
+
+const agentFilter=document.getElementById('agentFilter');
+try{
+  const savedAgent=localStorage.getItem('burner-agent');
+  if(['all','claude','codex'].includes(savedAgent)) agentFilter.value=savedAgent;
+}catch(e){}
+agentFilter.addEventListener('change',()=>{
+  try{localStorage.setItem('burner-agent',agentFilter.value);}catch(e){}
+  rebuild(true);
+});
+
+function visibleSessions(){
+  const agent=agentFilter.value;
+  return ALL.filter(s=>inRange(s)&&(agent==='all'||(s.agent??'claude')===agent));
 }
 
 document.querySelectorAll('.tbtn').forEach(b=>b.addEventListener('click',()=>{
@@ -773,16 +783,19 @@ function renderPage(){
   const sl=filtered.slice((curPage-1)*PS,curPage*PS);
   document.getElementById('sessionList').innerHTML=sl.map(s=>{
     const cat=catOf(s),col=catCol(cat);
-    const hint=s.categorySource==='learned'?'?':(s.categorySplit&&s.categorySplit.length>1?'+':'');
+    const automatic=['definition','intent','semantic','feedback','learned'].includes(s.categorySource);
+    const hint=s.categorySplit&&s.categorySplit.length>1?'+':'';
+    const categoryTitle=automatic?'Assigned automatically. Select a category to correct it.':'Change session category';
     const catOpts=CATEGORIES.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===cat?' selected':'')+'>'+esc(c.label)+'</option>').join('');
     const catCell=SERVED
       ? '<span class="cat-pick-wrap" style="--pick-cat:'+col+'"><span class="cat-dot" aria-hidden="true"></span>'
-        +'<select class="cat-pick" data-id="'+esc(s.sessionId)+'" title="tag session">'+catOpts+'</select>'
+        +'<select class="cat-pick" data-id="'+esc(s.sessionId)+'" title="'+categoryTitle+'" aria-label="'+categoryTitle+'">'+catOpts+'</select>'
         +(hint?'<span class="cat-hint">'+hint+'</span>':'')+'</span>'
-      : '<span title="'+esc(s.categorySource)+'"><span class="dot" style="background:'+col+'"></span>'+esc(catLabel(cat))+hint+'</span>';
-    return '<div class="srow" data-id="'+esc(s.sessionId)+'">'
+      : '<span title="'+(automatic?'Assigned automatically':esc(s.categorySource))+'"><span class="dot" style="background:'+col+'"></span>'+esc(catLabel(cat))+hint+'</span>';
+    const agent=s.agent==='codex'?'Codex':'Claude Code';
+    return '<div class="srow" data-id="'+esc(s.sessionId)+'" data-agent="'+esc(s.agent)+'">'
       +'<span class="sd">'+esc(s.date)+'</span>'
-      +'<span class="st" title="'+esc(s.title)+'">'+esc(s.title)+'</span>'
+      +'<span class="st" title="'+esc(agent+' · '+s.title)+'">'+esc(agent+' · '+s.title)+'</span>'
       +'<span class="sp" title="'+esc(s.cwd||s.project)+'">'+esc(s.project)+'</span>'
       +'<span class="sc">'+catCell+'</span>'
       +'<span class="stok">'+fT(s.totalTokens.total)+'</span>'
@@ -794,7 +807,7 @@ function renderPage(){
   document.querySelectorAll('.srow').forEach(r=>r.addEventListener('click',(e)=>{
     if(e.target.closest('.cat-pick-wrap')) return;
     try{sessionStorage.setItem('burner-list-page',String(curPage));}catch(err){}
-    const u=receiptUrl(r.dataset.id);
+    const u=receiptUrl(r.dataset.id,r.dataset.agent);
     if(SERVED)location.href=u;else window.open(u,'_blank');
   }));
   document.querySelectorAll('.cat-pick').forEach(sel=>{
@@ -827,19 +840,21 @@ document.getElementById('docsClose').addEventListener('click',()=>document.getEl
 document.getElementById('docsOverlay').addEventListener('click',e=>{if(e.target.id==='docsOverlay')document.getElementById('docsOverlay').classList.remove('show');});
 
 document.getElementById('exportBtn').addEventListener('click',()=>{
-  const sess=ALL.filter(inRange);
-  const lines=['CLAUDE CODE USAGE REPORT','Generated: '+new Date('${generatedAt}').toLocaleString(),'='.repeat(80),''];
+  const sess=visibleSessions();
+  const lines=['BURNER USAGE REPORT','Generated: '+new Date('${generatedAt}').toLocaleString(),'='.repeat(80),''];
+  lines.push('Agent: '+agentFilter.selectedOptions[0].textContent);
   lines.push('SUMMARY');
   lines.push('  Sessions : '+sess.length);
   lines.push('  Tokens   : '+sess.reduce((s,r)=>s+r.totalTokens.total,0).toLocaleString());
   lines.push('  Cost     : $'+sess.reduce((s,r)=>s+r.totalCost.total,0).toFixed(4)+' (unpriced models at $0)');
   lines.push('');
   lines.push('SESSIONS');
-  lines.push(['DATE','TITLE','PROJECT','CATEGORY','TOKENS','COST','DUR'].map(h=>h.padEnd(16)).join('  '));
+  lines.push(['DATE','AGENT','TITLE','PROJECT','CATEGORY','TOKENS','COST','DUR'].map(h=>h.padEnd(16)).join('  '));
   lines.push('-'.repeat(120));
   sess.forEach(s=>{
     lines.push([
       s.date.padEnd(16),
+      (s.agent==='codex'?'Codex':'Claude Code').padEnd(16),
       s.title.slice(0,16).padEnd(16),
       s.project.slice(0,16).padEnd(16),
       catLabel(catOf(s)).slice(0,16).padEnd(16),
@@ -870,6 +885,15 @@ document.getElementById('catFilter').addEventListener('change',()=>rebuild(true)
 document.getElementById('sortBy').addEventListener('change',()=>rebuild(true));
 
 function renderSummary(sess){
+  const models=sess.flatMap(s=>s.models);
+  const unpriced=new Set(models.filter(m=>m.unpriced).map(m=>m.rawModel)).size;
+  document.getElementById('untaggedCount').textContent=sess.filter(s=>s.category==='untagged').length;
+  document.getElementById('sessionCount').textContent=sess.length;
+  document.getElementById('totalSessionCount').textContent=sess.length;
+  document.getElementById('projectCount').textContent=new Set(sess.map(s=>s.project)).size;
+  document.getElementById('modelCount').textContent=new Set(models.map(m=>m.rawModel)).size;
+  document.getElementById('billedNote').hidden=!sess.some(s=>s.billing);
+  document.getElementById('pricingSummary').textContent=unpriced?'PRICING ('+unpriced+' MODEL(S) AT $0)':'PRICING';
   const z=()=>({input:0,cacheWrite:0,cacheRead:0,output:0,total:0});
   const t=z(),c=z();
   sess.forEach(s=>{for(const k of ['input','cacheWrite','cacheRead','output','total']){t[k]+=s.totalTokens[k]||0;c[k]+=s.totalCost[k]||0;}});
@@ -883,13 +907,27 @@ function renderSummary(sess){
 }
 function rebuild(resetPage){
   if(resetPage===undefined) resetPage=false;
-  const sess=ALL.filter(inRange);
+  const counts={claude:0,codex:0};
+  const inDate={claude:0,codex:0};
+  for(const session of ALL){
+    const agent=session.agent==='codex'?'codex':'claude';
+    counts[agent]++;
+    if(inRange(session)) inDate[agent]++;
+  }
+  for(const option of agentFilter.options){
+    const key=option.value;
+    const total=key==='all'?ALL.length:counts[key];
+    const visible=key==='all'?inDate.claude+inDate.codex:inDate[key];
+    const name={all:'All agents',claude:'Claude Code',codex:'Codex'}[key];
+    option.textContent=name+' ('+(visible===total?total:visible+'/'+total)+')';
+  }
+  const sess=visibleSessions();
   renderSummary(sess);
   drawCharts(sess);
   renderList(sess, resetPage);
 }
 
-window.addEventListener('resize',()=>drawCharts(ALL.filter(inRange)));
+window.addEventListener('resize',()=>drawCharts(visibleSessions()));
 
 // Coming back to this tab (browser Back, switching windows) must show tags and
 // project moves made elsewhere, without a manual refresh.

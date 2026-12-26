@@ -12,40 +12,54 @@ import { renderSettingsPage } from './settings-page.js';
 import { FILES, loadConfig, saveConfig, loadPricingOverrides, savePricingOverrides, TAGGING_LEVELS, UNTAGGED, THEMES, RANGES } from './config.js';
 import { validateActuals } from './calibrate.js';
 import { loadPricingTable, lookupPublic, SOURCE_URL } from './pricing.js';
-import { setTag, clearTag, loadTags, setAssignment } from './tags.js';
+import { clearTag, loadTags, setAssignment, resolveSessionProject } from './tags.js';
 import { applyTagging, installStatus } from './install.js';
-import { loadLearned, priorMeta } from './classifier.js';
-import { trainFromTags, rememberTag } from './tagging.js';
+import { alignModel, loadLearned, loadUserModel, priorMeta, saveLearned } from './classifier.js';
+import { trainFromTags, saveExplicitTag } from './tagging.js';
 
 const ASSETS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
+export const serverBuild = `${import.meta.url}|${statSync(fileURLToPath(import.meta.url)).mtimeMs}`;
 
 export function createApp() {
   let cache = null;
   let cacheAt = 0;
   let cacheKey = '';
+  let pending;
+  const transcripts = new Map();
+  const classifications = new Map();
   // Tags and project moves are also written by the CLI (/burner-tag) and by
   // new Claude Code activity, so the cache must not outlive them.
   const CACHE_TTL_MS = 15_000;
   const mtime = (f) => { try { return statSync(f).mtimeMs; } catch { return 0; } };
-  const stamp = () => `${mtime(FILES.tags)}|${mtime(FILES.assignments)}`;
+  const stamp = () => `${mtime(FILES.tags)}|${mtime(FILES.assignments)}|${mtime(FILES.model)}|${mtime(FILES.config)}|${mtime(FILES.pricing)}|${mtime(FILES.pricingCache)}`;
   const analysis = async ({ refresh = false } = {}) => {
     const stale = !cache || refresh || Date.now() - cacheAt > CACHE_TTL_MS || cacheKey !== stamp();
     if (stale) {
       const key = stamp();
-      cache = await analyzeSessions();
-      cacheAt = Date.now();
-      cacheKey = key;
+      if (pending?.key !== key) {
+        const job = { key };
+        job.result = analyzeSessions({ offline: true, transcripts, classifications }).then(data => {
+          if (pending === job && stamp() === key) {
+            cache = data;
+            cacheAt = Date.now();
+            cacheKey = key;
+          }
+          return data;
+        }).finally(() => { if (pending === job) pending = null; });
+        pending = job;
+      }
+      return pending.result;
     }
     return cache;
   };
-  const invalidate = () => { cache = null; };
+  const invalidate = () => { cache = null; pending = null; };
 
   async function state() {
     const a = await analysis();
     const tags = loadTags();
     const bySource = {};
     for (const s of a.sessions) bySource[s.categorySource] = (bySource[s.categorySource] ?? 0) + 1;
-    const learned = loadLearned();
+    const learned = loadLearned(a.config.categories);
     return {
       config: a.config,
       levels: TAGGING_LEVELS,
@@ -75,12 +89,13 @@ export function createApp() {
   }
 
   const routes = {
+    'GET /api/health': async () => json({ build: serverBuild }),
     'GET /': async () => { const ui = loadConfig().ui; return html(renderReport(await analysis(), { served: true, theme: ui.theme, range: { range: ui.range, from: ui.customFrom, to: ui.customTo } })); },
     'GET /settings': async () => html(renderSettingsPage(loadConfig().ui.theme)),
     'GET /api/state': async () => json(await state()),
     'GET /api/sessions': async () => {
       const a = await analysis();
-      return json(a.sessions.map(({ activity, ...s }) => s));
+      return json(a.sessions.map(({ activity, attribution, subagentGroups, subagentRuns, agents, ...s }) => s));
     },
     'PUT /api/config': async (body) => {
       const cur = loadConfig();
@@ -91,7 +106,14 @@ export function createApp() {
       if (body.tagging) next.tagging = { ...cur.tagging, ...body.tagging };
       validateConfig(next);
       const saved = saveConfig(next);
-      if (body.tagging || body.categories) applyTagging(saved);
+      if (body.categories) {
+        const model = loadUserModel();
+        if (model) {
+          alignModel(model, cur.categories);
+          saveLearned(alignModel(model, saved.categories));
+        }
+      }
+      if (body.tagging?.level || body.categories) applyTagging(saved);
       invalidate();
       return json(await state());
     },
@@ -104,19 +126,13 @@ export function createApp() {
       const model = String(body.model ?? '').trim();
       if (!model) throw httpError(400, 'model required');
       // refresh:true (per-model Refresh button) always re-fetches the public list first.
-      let table = await loadPricingTable({ force: !!body.refresh });
-      if (body.refresh && table.source === 'live') cache = await analyzeSessions({ table });
-      let r = lookupPublic(model, table);
-      // A brand-new model may be newer than the cached list: refetch once.
-      if (!r.found && table.source !== 'live') {
-        table = await loadPricingTable({ force: true });
-        r = lookupPublic(model, table);
-      }
+      const table = await loadPricingTable({ force: !!body.refresh, offline: !body.refresh });
+      const r = lookupPublic(model, table);
       return json({ ...r, listSource: table.source, listError: table.error ?? null });
     },
     'POST /api/pricing/refresh': async () => {
       const t = await loadPricingTable({ force: true });
-      cache = await analyzeSessions({ table: t });
+      invalidate();
       if (t.source !== 'live') throw httpError(502, `could not fetch fresh pricing: ${t.error ?? t.source}`);
       return json(await state());
     },
@@ -137,10 +153,11 @@ export function createApp() {
         const cfg = loadConfig();
         if (!cfg.categories.some((c) => c.id === body.category)) throw httpError(400, `unknown category ${body.category}`);
         // look the digest up before setTag: the tag changes tags.json, which would invalidate the cache
-        const digest = (await analysis()).digests.get(body.sessionId);
-        const previous = loadTags()[body.sessionId];
-        setTag(body.sessionId, { category: body.category, source: 'manual' });
-        if (digest) rememberTag(body.sessionId, digest, body.category, previous);
+        const current = await analysis();
+        const digest = current.digests.get(body.sessionId);
+        const session = current.sessions.find(s => s.sessionId === body.sessionId);
+        const project = resolveSessionProject(body.sessionId, session?.cwd, cfg);
+        saveExplicitTag(body.sessionId, digest, project, cfg, { category: body.category, source: 'manual' });
       }
       invalidate();
       return json({ ok: true });

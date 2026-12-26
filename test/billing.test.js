@@ -8,6 +8,7 @@ const root = mkdtempSync(path.join(tmpdir(), 'burner-bill-'));
 const claudeHome = path.join(root, 'claude');
 const burnerHome = path.join(root, 'burner');
 process.env.CLAUDE_CONFIG_DIR = claudeHome;
+process.env.CODEX_HOME = path.join(root, 'codex');
 process.env.BURNER_HOME = burnerHome;
 
 const work = path.join(root, 'work', 'app');

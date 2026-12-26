@@ -1,11 +1,10 @@
-import { themeCss, categoryOverrideCss, PAPER_CATEGORY_COLORS } from './themes.js';
+import { themeCss, categoryOverrideCss } from './themes.js';
 import { loadConfig } from './config.js';
 import { skillSetupPrompt } from './install.js';
 
 export function renderSettingsPage(theme = null) {
   const cfg = loadConfig();
   const catOverrideCss = categoryOverrideCss(cfg.categories);
-  const paperCatJson = JSON.stringify(PAPER_CATEGORY_COLORS);
   const skillPromptJson = JSON.stringify(skillSetupPrompt(cfg));
   return `<!doctype html>
 <html lang="en" data-theme="paper">
@@ -106,17 +105,16 @@ input[type=range]{width:100%;padding:0;accent-color:var(--accent);}
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-var PAPER_CAT = ${paperCatJson};
 function applyCatOverrides(){
   var el = document.getElementById('catOverrides');
   if (!el) { el = document.createElement('style'); el.id = 'catOverrides'; document.head.appendChild(el); }
   if (!S || !S.config) { el.textContent = ''; return; }
   var lines = [];
   (S.config.categories || []).forEach(function(c){
-    if (PAPER_CAT[c.id] && String(c.color).toLowerCase() === PAPER_CAT[c.id]) return;
+    if (!/^[a-z][a-z0-9-]*$/.test(c.id) || !/^#[0-9a-f]{6}$/i.test(c.color)) return;
     lines.push('--cat-' + c.id + ':' + c.color);
   });
-  el.textContent = lines.length ? ':root{' + lines.join(';') + '}' : '';
+  el.textContent = lines.length ? ':root[data-theme]{' + lines.join(';') + '}' : '';
 }
 var S = null;            // server state
 var tab = 'projects';
@@ -400,7 +398,7 @@ function saveProjects(){
 function rCategories(){
   var wrap = h('div');
   var card = h('div', {class:'card'}, [h('h3', {text:'Categories'}),
-    h('p', {class:'note', text:'These are the choices for tagging a session. Up / down changes the order they appear in (menus, charts, and the list /burner-tag shows Claude). Delete removes a category; sessions already tagged with it become untagged. A category used by a project must be removed from that project first.'})]);
+    h('p', {class:'note', text:'Burner matches Claude Code and Codex prompts and titles to these labels and descriptions. Add distinctive terms or short example phrases, such as “refunds, failed payments, invoice disputes” for Billing. Saving updates suggestions for past and future sessions. Saved tags and project defaults take priority.'})]);
   var tb = h('tbody');
   draftCats.forEach(function(c, i){
     var idCell = c._existing ? h('span', {text:c.id}) : h('input', {class:'pin', style:'width:110px', value:c.id, placeholder:'my-id', oninput:function(e){ c.id = e.target.value.trim().toLowerCase(); setCatDirty(); }});
@@ -457,7 +455,7 @@ function saveBilling(){
     if (!b.from || !b.to) return toast('every period needs a start and end date', true);
     if (b.from > b.to) return toast('period ' + b.from + ' \u2013 ' + b.to + ' ends before it starts', true);
     if (!(amt > 0)) return toast('enter the amount you were charged for ' + b.from + ' \u2013 ' + b.to, true);
-    out.push({from:b.from, to:b.to, amount:Math.round(amt * 100) / 100});
+    out.push({from:b.from, to:b.to, amount:Math.round(amt * 100) / 100, agent:b.agent || 'claude'});
   }
   save(api('PUT', '/api/config', {billing:{actuals:out}}), 'billing saved \u2014 report updated');
 }
@@ -465,13 +463,17 @@ function rBilling(){
   var wrap = h('div');
   var applied = S.billingApplied || [];
   var card = h('div', {class:'card'}, [h('h3', {text:'What I was actually charged'}),
-    h('p', {class:'note', text:'Burner estimates cost from tokens and public prices, so it can differ from your invoice. Enter the amount you were really charged for a period and every dollar figure in that period (report, receipts, charts) is scaled to match it. The scale is one factor for the whole period, so every percentage and every comparison between sessions stays exactly the same. Tokens are counted straight from your sessions and are never changed.'})]);
+    h('p', {class:'note', text:'Enter the billed amount for each agent and period. Burner scales that agent?s session estimates to match the amount.'})]);
   var tb = h('tbody');
   draftBill.forEach(function(b, i){
-    var saved = (S.config.billing && S.config.billing.actuals || []).some(function(x){ return x.from === b.from && x.to === b.to && Number(x.amount) === Number(b.amount); });
-    var info = saved ? applied.filter(function(a){ return a.from === b.from && a.to === b.to; })[0] : null;
+    var saved = (S.config.billing && S.config.billing.actuals || []).some(function(x){ return x.from === b.from && x.to === b.to && (x.agent || 'claude') === (b.agent || 'claude') && Number(x.amount) === Number(b.amount); });
+    var info = saved ? applied.filter(function(a){ return a.from === b.from && a.to === b.to && (a.agent || 'claude') === (b.agent || 'claude'); })[0] : null;
     var status = !saved ? 'not saved yet' : !info ? '' : info.factor == null ? 'no priced sessions in this period' : info.sessions + ' session' + (info.sessions === 1 ? '' : 's') + ' \u00b7 calculated ' + money(info.calculated) + ' \u2192 ' + money(info.amount) + ' (\u00d7' + info.factor.toFixed(3) + ')';
     tb.appendChild(h('tr', null, [
+      h('td', null, h('select', {onchange:function(e){ b.agent = e.target.value; setBillDirty(); }}, [
+        h('option', {value:'claude', selected:b.agent !== 'codex', text:'Claude Code'}),
+        h('option', {value:'codex', selected:b.agent === 'codex', text:'Codex'})
+      ])),
       h('td', null, h('input', {type:'date', value:b.from, oninput:function(e){ b.from = e.target.value; setBillDirty(); }})),
       h('td', null, h('input', {type:'date', value:b.to, oninput:function(e){ b.to = e.target.value; setBillDirty(); }})),
       h('td', null, h('input', {type:'number', min:'0', step:'0.01', style:'width:110px', value:b.amount === '' ? '' : String(b.amount), placeholder:'USD', oninput:function(e){ b.amount = e.target.value; setBillDirty(); }})),
@@ -479,9 +481,9 @@ function rBilling(){
       h('td', null, h('button', {class:'sm', text:'delete', onclick:function(){ draftBill.splice(i, 1); setBillDirty(); rerenderKeep(); }}))
     ]));
   });
-  if (!draftBill.length) tb.appendChild(h('tr', null, h('td', {class:'dim', colspan:'5', text:'no billed amounts yet \u2014 costs are calculated from tokens'})));
+  if (!draftBill.length) tb.appendChild(h('tr', null, h('td', {class:'dim', colspan:'6', text:'no billed amounts yet \u2014 costs are calculated from tokens'})));
   card.appendChild(h('div', {class:'tblwrap'}, h('table', null, [
-    h('thead', null, h('tr', null, [h('th', {text:'From'}), h('th', {text:'To (inclusive)'}), h('th', {text:'Charged (USD)'}), h('th', {text:'Effect'}), h('th', {text:''})])), tb])));
+    h('thead', null, h('tr', null, [h('th', {text:'Agent'}), h('th', {text:'From'}), h('th', {text:'To (inclusive)'}), h('th', {text:'Charged (USD)'}), h('th', {text:'Effect'}), h('th', {text:''})])), tb])));
   card.appendChild(h('div', {class:'row'}, [
     h('button', {text:'Add period', onclick:function(){
       var now = new Date();
@@ -524,7 +526,7 @@ function rPricing(){
   head.appendChild(h('div', {class:'row sb'}, [
     h('span', null, [h('b', {text:SRC[p.source] || String(p.source || '').toUpperCase()}), h('span', {class:'dim', text:'  fetched ' + rel(p.fetchedAt) + (p.modelCount != null ? '  ·  ' + p.modelCount + ' public models' : '')})]), refBtn]));
   if (p.error) head.appendChild(h('div', {class:'err small', text:p.error}));
-  head.appendChild(h('p', {class:'note', style:'margin:8px 0 0', text:'Only models found in your sessions are listed. AUTO models follow the public price list; Pin price keeps a price for that model forever. Anything that is not a Claude model costs $0 until you set one.'}));
+  head.appendChild(h('p', {class:'note', style:'margin:8px 0 0', text:'AUTO models follow public API rates. Pin price sets a fixed rate for that model. Unpriced models count as $0.'}));
   wrap.appendChild(head);
 
   var card = h('div', {class:'card'}, [h('h3', {text:'Models'})]);
@@ -695,7 +697,18 @@ function rTagging(){
     save(api('PUT', '/api/config', {tagging:{level:lv}}), 'Claude setup updated');
   });
   var levelCard = h('div', {class:'card'});
-  levelCard.appendChild(h('h3', {text:'Tagging level'}));
+  levelCard.appendChild(h('h3', {text:'Automatic classification'}));
+  levelCard.appendChild(h('label', {class:'row'}, [
+    h('input', {type:'checkbox', checked:t.definitions !== false, onchange:function(e){
+      save(api('PUT', '/api/config', {tagging:{definitions:e.target.checked}}), 'Classification updated');
+    }}),
+    h('span', {text:'Use the local intent model and category descriptions'})]));
+  levelCard.appendChild(h('p', {class:'note', text:t.level === 'off'
+    ? 'Classification is paused while tagging is Off.'
+    : 'Burner uses prompts, titles and tool activity to classify sessions on this device. Edit descriptions in Categories to teach it your own labels.'}));
+  var feedbackCount = (S.stats.bySource || {}).feedback || 0;
+  levelCard.appendChild(h('p', {class:'note', text:'When you correct a suggestion in the report or with /burner-tag, Burner uses that example for similar requests and updates your personal model automatically. ' + feedbackCount + ' sessions currently use similar corrections.'}));
+  levelCard.appendChild(h('h3', {text:'Claude Code tagging level'}));
   levelCard.appendChild(h('div', {class:'slider-wrap'}, [slider, ticks]));
   levelCard.appendChild(desc);
   levelCard.appendChild(setupPills);
@@ -703,7 +716,7 @@ function rTagging(){
 
   var sessionNote = h('div', {class:'card'});
   sessionNote.appendChild(h('h3', {text:'Session end auto-tag'}));
-  sessionNote.appendChild(h('p', {class:'note', text:'Uses your trained local model (train below) and project defaults. Runs in the SessionEnd hook — no Anthropic API, no edits to CLAUDE.md.'}));
+  sessionNote.appendChild(h('p', {class:'note', text:'The Claude Code SessionEnd hook saves local classifications and project defaults as tags.'}));
   sessionNote.appendChild(h('p', {class:'dim small', text: ins.sessionEndHook ? 'Hook installed in ~/.claude/settings.json' : 'Move the slider to Session end to install the hook.'}));
   wrap.appendChild(sessionNote);
 
@@ -731,7 +744,7 @@ function rTagging(){
   skillCard.appendChild(secPaste);
   wrap.appendChild(skillCard);
 
-  var c3 = h('div', {class:'card'}, [h('h3', {text:'Train my model'}), h('p', {class:'note', text:'Runs entirely in Node on your machine (no GPU, Python, or extra packages). Reads your tagged sessions and writes ~/.burner/model/intent-nb.json. Works the same on Windows, macOS, and Linux. Enable with the checkbox under the slider; guesses only when there is no tag and no project default, confidence \u2265 60%.'})]);
+  var c3 = h('div', {class:'card'}, [h('h3', {text:'Personal model'}), h('p', {class:'note', text:'Burner learns from whole-session tags locally. After six tags across two categories, it can also recognize broader patterns. Train from my tags rebuilds the model and checks its accuracy.'})]);
   var st = h('div', {class:'row'});
   var catIds = (S.config.categories || []).map(function(c){ return c.id; });
   if (L){
@@ -781,7 +794,7 @@ function rTagging(){
     }).catch(function(e){ busy.train = false; toast(e.message, true); rerenderKeep(); });
   }}));
   if (L && L.hasUserModel) rowBtns.appendChild(h('button', {class:'sm', text:'Reset model', onclick:function(){
-    if (!confirm('Delete your saved learned model? Untagged sessions will stay untagged until you train again.')) return;
+    if (!confirm('Delete the trained model? Your saved tags and their correction examples will still be available.')) return;
     api('POST', '/api/learned/reset', {}).then(function(){ trainText = 'model cleared'; trainErr = false; return api('GET', '/api/state').then(function(s2){ applyState(s2); rerenderKeep(); }); }).catch(function(e){ toast(e.message, true); });
   }}));
   var secTrain = h('div', {class:'card-section'});

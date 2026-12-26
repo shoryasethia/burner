@@ -1,0 +1,1214 @@
+{
+  "versions": {
+    "codeburn": "2dac5e8a1f37cf90dcdb1bdacf9441045bc7b03b",
+    "dashboard": "a5e9e65ff1e81cd26afbae0f8670cb8d2529dd7c",
+    "ledger": "1a75e8ba0f219f9755648f343629e4cb757c182b"
+  },
+  "casesHash": "d44404e93ba2264d72a57c5adb02618841be87009f43bfa8f7fd57eafa292f88",
+  "predictions": {
+    "coding-1": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "coding-2": {
+      "dashboard": "Exploration",
+      "ledger": "refactoring",
+      "ledgerPrompt": "conversation",
+      "codeburn": "refactoring",
+      "codeburnPrompt": "conversation"
+    },
+    "coding-3": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "coding-4": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "coding-5": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "coding-6": {
+      "dashboard": "Exploration",
+      "ledger": "feature",
+      "ledgerPrompt": "feature",
+      "codeburn": "feature",
+      "codeburnPrompt": "feature"
+    },
+    "coding-7": {
+      "dashboard": "Feature Development",
+      "ledger": "feature",
+      "ledgerPrompt": "feature",
+      "codeburn": "feature",
+      "codeburnPrompt": "feature"
+    },
+    "coding-8": {
+      "dashboard": "Exploration",
+      "ledger": "refactoring",
+      "ledgerPrompt": "conversation",
+      "codeburn": "refactoring",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-1": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-3": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-4": {
+      "dashboard": "Debugging",
+      "ledger": "debugging",
+      "ledgerPrompt": "debugging",
+      "codeburn": "debugging",
+      "codeburnPrompt": "debugging"
+    },
+    "debugging-5": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-6": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-7": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "debugging-8": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "research-1": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-3": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-4": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-5": {
+      "dashboard": "Configuration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-6": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "research-7": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "research-8": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "planning-1": {
+      "dashboard": "Exploration",
+      "ledger": "planning",
+      "ledgerPrompt": "coding",
+      "codeburn": "planning",
+      "codeburnPrompt": "coding"
+    },
+    "planning-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "planning-3": {
+      "dashboard": "Exploration",
+      "ledger": "brainstorming",
+      "ledgerPrompt": "brainstorming",
+      "codeburn": "brainstorming",
+      "codeburnPrompt": "brainstorming"
+    },
+    "planning-4": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "planning-5": {
+      "dashboard": "Exploration",
+      "ledger": "planning",
+      "ledgerPrompt": "conversation",
+      "codeburn": "planning",
+      "codeburnPrompt": "conversation"
+    },
+    "planning-6": {
+      "dashboard": "Exploration",
+      "ledger": "brainstorming",
+      "ledgerPrompt": "brainstorming",
+      "codeburn": "brainstorming",
+      "codeburnPrompt": "brainstorming"
+    },
+    "planning-7": {
+      "dashboard": "Exploration",
+      "ledger": "brainstorming",
+      "ledgerPrompt": "brainstorming",
+      "codeburn": "brainstorming",
+      "codeburnPrompt": "brainstorming"
+    },
+    "planning-8": {
+      "dashboard": "Feature Development",
+      "ledger": "feature",
+      "ledgerPrompt": "feature",
+      "codeburn": "feature",
+      "codeburnPrompt": "feature"
+    },
+    "writing-1": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-2": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-3": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-4": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-5": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-6": {
+      "dashboard": "Documentation",
+      "ledger": "feature",
+      "ledgerPrompt": "feature",
+      "codeburn": "feature",
+      "codeburnPrompt": "feature"
+    },
+    "writing-7": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "writing-8": {
+      "dashboard": "Exploration",
+      "ledger": "feature",
+      "ledgerPrompt": "feature",
+      "codeburn": "feature",
+      "codeburnPrompt": "feature"
+    },
+    "analysis-1": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-3": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-4": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-5": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "analysis-6": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-7": {
+      "dashboard": "Exploration",
+      "ledger": "coding",
+      "ledgerPrompt": "conversation",
+      "codeburn": "coding",
+      "codeburnPrompt": "conversation"
+    },
+    "analysis-8": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "review-1": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "review-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "review-3": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "review-4": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "review-5": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "review-6": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "review-7": {
+      "dashboard": "Debugging",
+      "ledger": "debugging",
+      "ledgerPrompt": "debugging",
+      "codeburn": "debugging",
+      "codeburnPrompt": "debugging"
+    },
+    "review-8": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "brainstorming",
+      "codeburn": "exploration",
+      "codeburnPrompt": "brainstorming"
+    },
+    "learning-1": {
+      "dashboard": "Q&A",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "learning-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "learning-3": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "learning-4": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "learning-5": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "learning-6": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "learning-7": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "learning-8": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "abstain-1": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-2": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-4": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-5": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "abstain-6": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-7": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-8": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-9": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-10": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-11": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "abstain-12": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-coding-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-coding-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-coding-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-coding-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-coding-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-debugging-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-debugging-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-debugging-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-debugging-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-debugging-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-debugging-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-research-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-research-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-research-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-research-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-research-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-planning-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-planning-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-planning-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-planning-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-planning-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-planning-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-writing-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-writing-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-writing-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-writing-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-writing-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-analysis-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-analysis-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-analysis-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-analysis-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-analysis-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-analysis-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-review-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-review-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-review-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-review-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-review-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-1-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-learning-1-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-2-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-learning-2-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-3-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-learning-3-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-4-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "conversation",
+      "codeburn": "exploration",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-4-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-5-2": {
+      "dashboard": "Q&A",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-learning-5-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    },
+    "session-learning-6-2": {
+      "dashboard": "Exploration",
+      "ledger": "exploration",
+      "ledgerPrompt": "exploration",
+      "codeburn": "exploration",
+      "codeburnPrompt": "exploration"
+    },
+    "session-learning-6-3": {
+      "dashboard": "Exploration",
+      "ledger": "conversation",
+      "ledgerPrompt": "conversation",
+      "codeburn": "conversation",
+      "codeburnPrompt": "conversation"
+    }
+  }
+}

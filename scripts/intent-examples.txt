@@ -1,0 +1,343 @@
+# One synthetic session per line. Optional observed tools follow a pipe.
+[coding]
+Implement an oauth callback handler|Read Edit
+Add a toggle to hide completed items|Edit
+Create an onboarding wizard for the desktop app|Write Edit
+Build an RSS reader in rust|Write Bash
+Let admins choose a custom color palette|Read Edit
+I want sorting on the inventory screen|Grep Edit
+Migrate the cron jobs to a managed queue|Read Edit Bash
+Replace this nested loop with a hash map|Edit
+Extract the reusable validation logic|Read Edit
+Connect the search form to our server|Read Edit
+Make the logo clickable|Edit
+Generate a new CLI for this package|Write
+Refactor this class into smaller functions|Read Edit
+Ship a notification feature for mentions|Edit
+Port the decoder to python|Write
+Enable per-project language settings|Grep Edit
+Clean up these repeated conditionals|Edit
+Add test coverage for keyboard shortcuts|Write Bash
+Display unread badges in navigation|Read Edit
+Support bulk updates to products|Edit
+Extend the plugin to work on mobile|Read Edit
+Write a cron job that cleans up temp files
+Implement a trie from scratch
+Can you build a countdown timer?
+Let workspace owners choose who can share a link|Edit
+Make the status indicator update after saving|Read Edit
+Consolidate the repeated serializers into a single helper|Read Edit
+Use the new connection pool in the import service|Read Edit Bash
+Persist the last selected sort order|Write Edit
+Return an empty array when no entries match the supplied predicate
+Give each receipt a link back to the order|Edit
+Replace the queue consumer with the updated API|Read Edit
+Accept a second input stream in the converter|Edit
+Extract a function to validate form fields|Read Edit
+Change the default unit to kilometers|Edit
+Generate a report export endpoint|Write Bash
+
+[debugging]
+Fix a memory leak in the client|Read Edit
+Why is my command returning exit status 1?|Bash
+The app freezes on startup after upgrading|Bash Read
+Trace a race condition in the import job|Read Grep
+Debug this null reference exception|Read Edit
+It worked on Friday but now nothing renders|Read Edit
+Users keep getting kicked out at random|Grep Read
+A request returns 403 instead of 200|Read
+Resolve the build failure|Bash Edit
+The password dialog closes twice on submit|Read Edit
+Why is my laptop suddenly overheating?
+What caused the crash last night?|Read Bash
+Something broke when I merged main|Bash Edit
+The job stops after the first file|Read Edit
+Troubleshoot connection timeouts|Bash
+Tests are flaky on Windows|Read Bash
+Find the source of this unexpected error|Grep Read
+The cache never clears and results are stale|Read Edit
+Patch this rounding bug|Edit
+Resolve the duplicate key issue|Edit Bash
+Investigate recurring 502s from the proxy|Read Grep
+Can you reproduce this regression?|Bash
+Diagnose the broken navigation bar|Read
+The timestamp is always wrong
+The first transaction succeeds and the next one silently disappears|Read Edit
+Why does my screen go white only after signing out?|Read
+Saved settings unexpectedly revert when the browser restarts|Grep Read
+I am seeing stale balances immediately after a transfer|Read Bash
+The wheel does nothing on this screen even though scrolling is enabled|Read Edit
+The event is delivered twice for a single click|Read Grep
+The import hangs on the final record. Find the underlying problem|Bash
+The timeout started with the new client version|Read Edit
+The process exits successfully but the file is missing|Bash Read
+The input dropdown is empty for certain accounts|Read Edit
+This used to work before the patch. Isolate what caused it|Grep Read
+Investigate why the dashboard shows negative durations|Read Bash
+
+[research]
+Find the module responsible for billing|Grep Read
+Explore how the client initializes connections|Read Glob
+Look up the latest package versions|WebSearch
+Compare email providers for transactional traffic|WebSearch WebFetch
+Which files use the deprecated library?|Grep
+Where do we register the app routes?|Read Grep
+Check if our dependency still supports Python 3|Read
+Research the current market for voice interfaces|WebSearch
+List every deployment target|Glob Read
+Locate the schemas for the user profile|Glob
+Find sources about sustainable farming|WebSearch
+Trace the flow of an inbound event through our repo|Grep Read
+Does this project include audit logging?|Read
+Show me where we set the language|Read
+What are the pricing limits for this service?|WebFetch
+Discover alternatives to MongoDB
+Collect examples of onboarding experiences|WebSearch
+Investigate the license of this font|WebSearch
+How much is a ticket to the museum?
+Search for the original study|WebSearch
+Check the docs for available methods|WebFetch
+Map out how the services interact today|Read
+Which tools support team collaboration?
+Is the API available in Europe?
+Where is the expiration interval defined?|Read Grep
+Which upstream libraries can export an SVG without a browser?|WebSearch
+Check the vendor release notes for ARM support|WebFetch
+Tell me which components still subscribe to the deprecated event|Grep
+Trace a request from the proxy to the storage writer|Read Glob
+Compare hosted vector stores on regional availability|WebSearch
+Find every place where this setting gets overridden|Grep Read
+Does the package support signed downloads?|WebFetch
+Map which repositories depend on the legacy gateway|Read
+What options exist for hosting small background workers?|WebSearch
+Check the minimum supported operating system in the manual|WebFetch
+Find the file that sets the default locale|Grep
+
+[planning]
+Plan next month's sprint|TodoWrite
+Design the architecture for our message bus
+What should we tackle before launch?
+Brainstorm new names for the service
+Prepare a migration strategy|Read
+Estimate how long a complete redesign would take
+How should we divide the team?
+Break this project into smaller tasks|TodoWrite
+Prioritize features for the beta|Read
+What would be a good approach to managing dependencies?
+Propose a phased timeline|TodoWrite
+Set milestones for the coming year
+Sketch a design for the database
+Decide which work to do first
+Develop a roadmap for international expansion
+Outline the steps to introduce automated testing|Read
+What if we started with a minimal prototype?
+Suggest ways we could reduce server load
+Give me ideas for a side project
+Draft a technical spec for the replacement|Read
+Sequence the tasks to minimize risk|TodoWrite
+Think through the tradeoffs before we start
+Make a checklist for the transition|TodoWrite
+Estimate effort for each issue|Read
+Decide on migration phases and define exit criteria|TodoWrite
+Outline dependencies and likely delivery risks
+Draft a staged adoption strategy for small teams|Read
+How should the service evolve to handle seasonal traffic?
+List the workstreams and the order to tackle them|TodoWrite
+Make a rollout plan including a manual fallback
+Set a timeline for enabling the feature progressively|TodoWrite
+Suggest several architectures for the next iteration
+Identify which infrastructure changes need to happen before we ship|Read
+What is the safest order to rotate certificates?
+Scope the work needed for localization
+Organize the remaining tasks by milestone|TodoWrite
+
+[writing]
+Draft a thank you note for volunteers
+Compose an invitation to the launch party
+Write a quickstart guide|Write
+Summarize the meeting transcript|Read
+Turn my notes into a blog post|Write
+Produce a press release announcing our partnership
+Rewrite the introduction to be clearer|Edit
+Proofread this letter
+Document the installation steps|Read Write
+Update the FAQ to cover account deletion|Edit
+Condense this paper for a lay audience|Read
+Translate our homepage into Spanish|Edit
+Prepare a slide deck for investors|Write
+Make the error message friendlier|Edit
+Write a short biography
+Generate an executive summary|Write
+Polish the wording in this contract|Edit
+Reply to the vendor's email
+Improve the README examples|Edit
+Create a changelog from these commits|Bash Write
+Convert the interview to an internal memo
+Produce a report of this week's progress
+Edit this paragraph for tone
+Write documentation for the integration|Read Write
+Write an email to customers announcing the outage resolution
+Summarize the customer interviews for the product lead|Read
+Turn the transcript into an FAQ|Write
+Translate this help page for a German audience|Edit
+Draft a launch announcement for subscribers
+Compose a brief opening for the panel
+Document the configuration keys|Read Write
+Rewrite this paragraph so executives can skim it|Edit
+Polish this partner update before it goes out
+Write a condolence note for the family
+Turn the new API details into a guide|Write
+Prepare a plain-language summary of the terms
+
+[analysis]
+Calculate total profit for each branch|Bash
+Plot daily signups as a line graph|Write Bash
+What percentage of orders came from returning customers?|Read
+Analyze the distribution of our response times|Bash
+Measure the correlation between age and income|Read Bash
+Compare revenue across sales regions|Read
+Visualize this data on a map|Write
+Find outliers in these numbers|Bash
+Compute the median and standard deviation
+Create a heatmap of active users|Write Bash
+Break down costs by vendor|Read
+Turn the CSV into a pivot table|Read Bash
+Forecast the next quarter using past trends|Bash
+Which segment has the highest retention?|Read
+How many requests per minute do we serve?|Bash
+Analyze the results of the survey|Read
+Show monthly user growth as a bar chart|Bash
+Estimate the probability of winning
+Find patterns in last year's sales figures|Read
+Is the difference statistically significant?
+Compare both cohorts using engagement metrics|Bash
+Count unique customers in this file|Bash
+What is our average spend per visit?
+Group the data by country and sum the amounts|Read
+Compute quarterly revenue from the transaction history|Bash
+Measure the median duration across each service|Read Bash
+Compare renewal rates by plan|Read
+Chart the monthly growth in unique active devices|Bash Write
+Show the difference in spending between regions|Bash
+Quantify how much faster the latest release is|Read Bash
+Find patterns in the incident timestamps|Bash
+What fraction of customers upgraded in their first week?|Read
+Count refunded transactions for each payment method|Bash
+Construct a summary table of experiment outcomes
+Estimate sampling uncertainty for the conversion difference
+Group the events by timezone and aggregate their volumes|Bash
+
+[review]
+Review the API changes for compatibility issues|Read
+Audit this code for correctness|Grep Read
+Critique my presentation
+Give me feedback on the proposal
+Check my solution against the requirements|Read
+Flag any edge cases we forgot|Read
+Is this implementation ready to merge?|Read
+Inspect the diff for potential bugs|Bash Read
+Find mistakes in my argument
+Evaluate the quality of the changes|Read
+Check whether this complies with our style guide|Read
+Review the deployment plan
+Assess the risk of these changes|Read
+Read this patch and point out any concerns|Read
+Do these changes introduce any regressions?|Grep Read
+Give this pull request a second opinion|Read
+Examine my reasoning for flaws
+What do you think about this design?
+Verify that the release meets our acceptance criteria|Read
+Identify gaps in the test suite|Read
+Could this be improved before approval?
+Comment on the proposed architecture
+Check if the code follows our conventions|Read
+Assess the accessibility of this website|Read
+Evaluate whether this change fits our naming conventions|Read
+Flag confusing behavior in the proposed workflow|Read
+Review the patch for missed validation|Grep Read
+Check these changes against the release acceptance criteria|Read
+Does the new test actually verify the failure case?|Read
+Suggest improvements to this finished document
+Look over the diff for unhandled edge cases|Bash Read
+Give this implementation another pair of eyes|Read
+Judge whether the accessibility requirements are met|Read
+Comment on the quality of this draft proposal
+Look for opportunities to simplify this submitted pull request|Read
+Check the architecture writeup for incorrect assumptions|Read
+
+[learning]
+Explain what a semaphore does
+How do trees store sorted keys?
+Teach me basic linear algebra
+Walk me through the proof step by step
+Why is the sky blue?
+Give me a beginner lesson on databases
+What is mutual recursion?
+Describe this function in plain English|Read
+What does this pattern mean?|Read
+Help me learn about dependency injection
+Show me an example of polymorphism
+Explain this expression to a novice
+How does garbage collection work?
+Why do people prefer immutable data?
+Can you illustrate the difference between lists and sets?
+Give me a practical tutorial on git
+Help me understand this piece of code|Read
+What happens when a browser opens a URL?
+Explain why this algorithm is fast|Read
+What are the fundamentals of game theory?
+How can I tell two types of clouds apart?
+Teach me how to read a balance sheet
+Show me how to use a generator
+What is the purpose of a compiler?
+Explain what happens when two processes write a pipe
+Help me understand cache invalidation using an analogy
+What is a union type?
+How does a browser decide which CSS rule wins?
+Teach me what the term idempotent means
+Please explain how a shared pointer releases memory
+Why do floating point numbers have a rounding error?
+Describe the concept of an event loop for a beginner
+What is the difference between scaling up and scaling out?
+Walk through how this dynamic programming solution works|Read
+How can a computer have a negative representation of zero?
+Explain what it means for an algorithm to be stable
+
+[untagged]
+ok
+sounds good to me
+yes go on
+please proceed
+carry on with that
+sure thing
+all right then
+do that again
+give it another try
+no thanks
+great job
+thanks for your time
+leave it alone
+let's keep going
+yes go ahead with it
+I like it
+next please
+no use the other one
+sure whatever works
+that looks fine
+let's do the rest
+stop right here
+anything else
+try once more
+all set
+perfect
+go for it
+yes that is right
+not today
+let us pause here
+thanks anyway
+the first one
+no worries
+go ahead as discussed
+use the same one
+keep it like that
+

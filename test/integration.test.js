@@ -11,6 +11,7 @@ const root = mkdtempSync(path.join(tmpdir(), 'burner-it-'));
 const claudeHome = path.join(root, 'claude');
 const burnerHome = path.join(root, 'burner');
 process.env.CLAUDE_CONFIG_DIR = claudeHome;
+process.env.CODEX_HOME = path.join(root, 'codex');
 process.env.BURNER_HOME = burnerHome;
 delete process.env.CLAUDE_SESSION_ID;
 const BIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'burner.js');
@@ -210,4 +211,107 @@ test('server: state, projects, pricing overrides, theme', async () => {
     server.closeAllConnections();
     server.close();
   }
+});
+
+test('imports active and archived Codex sessions and generates distinct receipts', () => {
+  const home = process.env.CODEX_HOME;
+  const activeDir = path.join(home, 'sessions', '2026', '10', '03');
+  const archiveDir = path.join(home, 'archived_sessions');
+  mkdirSync(activeDir, { recursive: true });
+  mkdirSync(archiveDir, { recursive: true });
+
+  const modernId = '019c1234-aaaa-4000-8000-000000000001';
+  const legacyId = '019c1234-aaaa-4000-8000-000000000002';
+  const timestamp = '2026-10-03T10:00:00.000Z';
+  const event = (type, payload) => ({ type, payload, timestamp });
+  const usage = { input_tokens: 100, cached_input_tokens: 80, output_tokens: 20, reasoning_output_tokens: 10 };
+  const snapshot = event('event_msg', { type: 'token_count', info: { total_token_usage: usage, last_token_usage: usage } });
+  const record = event('token_usage_record', { response_id: 'resp_one', model: 'gpt-6.2-sol', usage });
+  const write = (dir, id, lines) => {
+    const metadata = event('session_meta', { id, cwd: workA, model_provider: 'openai' });
+    const context = event('turn_context', { model: 'gpt-6.2-sol' });
+    const prompt = event('event_msg', { type: 'user_message', message: 'Fix the save crash' });
+    writeFileSync(path.join(dir, `rollout-2026-10-03T10-00-00-${id}.jsonl`),
+      [metadata, context, prompt, ...lines].map((line) => JSON.stringify(line)).join('\n') + '\n{');
+  };
+  write(activeDir, modernId, [record, snapshot, record, snapshot]);
+  write(archiveDir, legacyId, [snapshot, snapshot]);
+  writeFileSync(path.join(home, 'session_index.jsonl'), JSON.stringify({ id: modernId, thread_name: 'Fix save' }));
+
+  const all = JSON.parse(cli(['list', '--offline', '--json']));
+  assert.equal(all.filter((session) => session.agent === 'claude').length, 2);
+  const codex = JSON.parse(cli(['list', '--agent', 'codex', '--offline', '--json']));
+  assert.equal(codex.length, 2);
+  assert.equal(codex.find((session) => session.sessionId === modernId).title, 'Fix save');
+  for (const session of codex) {
+    assert.equal(session.promptCount, 1);
+    assert.equal(session.turnCount, 1);
+    assert.deepEqual(session.totalTokens, { input: 20, output: 20, cacheWrite: 0, cacheRead: 80, total: 120 });
+    assert.ok(Math.abs(session.totalCost.total - 0.000248) < 1e-9);
+    assert.equal(session.hasUnpriced, false);
+  }
+
+  cli(['tag', 'debugging', '--session', modernId]);
+  cli(['report', '--agent', 'codex', '--offline', '--no-open']);
+  for (const id of [modernId, legacyId]) {
+    const receipt = readFileSync(path.join(burnerHome, `receipt-${id}.html`), 'utf8');
+    assert.match(receipt, /<h1>CODEX<\/h1>/);
+    assert.match(receipt, /API-price estimate/);
+  }
+  assert.match(readFileSync(path.join(burnerHome, `receipt-${modernId}.html`), 'utf8'), /TAGGED BY YOU/);
+});
+
+test('a saved custom taxonomy classifies old sessions across agents without training', async () => {
+  const { defaultConfig, saveConfig, loadConfig } = await import('../src/config.js');
+  const { analyzeSessions } = await import('../src/analyze.js');
+  const { loadTags, clearTag } = await import('../src/tags.js');
+  const cfg = defaultConfig();
+  cfg.categories = [
+    { id: 'devops', label: 'Operations', description: 'crash, outage, downtime' },
+    { id: 'docs', label: 'Documentation', description: 'README, API reference' },
+  ];
+  cfg.projects = [{ name: 'App', paths: [workA], categories: ['devops', 'docs'] }];
+  cfg.tagging.learned = false;
+  saveConfig(cfg);
+  assert.deepEqual(loadConfig().projects[0].categories, ['devops', 'docs']);
+  for (const id of Object.keys(loadTags())) clearTag(id);
+  const { sessions } = await analyzeSessions({ offline: true });
+  assert.equal(sessions.length, 4);
+  for (const s of sessions) {
+    assert.equal(s.category, s.cwd === workA ? 'devops' : 'docs');
+    assert.equal(s.categorySource, 'definition');
+  }
+  assert.deepEqual(loadTags(), {});
+
+  // The Claude skill and report use the same local correction workflow.
+  cfg.tagging.learned = true;
+  saveConfig(cfg);
+  const id = '11111111-aaaa-4000-8000-000000000001';
+  const tag = ['tag', 'docs', '--session', id];
+  cli(tag);
+  cli(tag);
+  const pair = loadTags()[id].correction;
+  assert.equal(pair.predicted, 'devops');
+  assert.equal(pair.chosen, 'docs');
+  assert.equal(pair.source, 'definition');
+  const { loadUserModel } = await import('../src/classifier.js');
+  const model = loadUserModel();
+  assert.equal(model.learned[id], 'docs');
+  assert.equal(model.classes.docs.docs, 5);
+  const similar = '33333333-aaaa-4000-8000-000000000003';
+  transcript(similar, workA, 'fix the crash when saving again', 'claude-sonnet-5', '2026-10-05T10:00:00.000Z');
+  const readSimilar = async () => (await analyzeSessions({ offline: true })).sessions.find(s => s.sessionId === similar);
+  assert.equal((await readSimilar()).categorySource, 'feedback');
+  cfg.categories[1].label = 'Guides';
+  saveConfig(cfg);
+  assert.equal((await readSimilar()).category, 'docs');
+  cfg.categories[1].description = 'editorial calendar';
+  saveConfig(cfg);
+  assert.equal((await readSimilar()).category, 'devops');
+  cfg.categories[1].description = 'README, API reference';
+  saveConfig(cfg);
+  cli(['tag', 'devops', '--session', id]);
+  assert.equal(loadTags()[id].correction, undefined);
+  assert.equal((await readSimilar()).category, 'devops');
+  assert.equal(loadUserModel().classes.docs.docs, 0);
 });
